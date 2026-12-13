@@ -1,0 +1,29 @@
+# Lean and Lake build outputs
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.trace
+*.c.o
+
+# Python, editor and operating system files
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*~
+
+# Local checks and LaTeX output
+/build/
+/verification-local.log
+notes/*.aux
+notes/*.log
+notes/*.out
+notes/*.toc
+notes/*.fls
+notes/*.fdb_latexmk
+notes/*.synctex.gz

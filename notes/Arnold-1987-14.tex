@@ -1,0 +1,235 @@
+% Standalone source. Compile with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,tabularx,fancyhdr,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Algebraic cut volumes of spherical tubes},pdfsubject={Arnold problem 1987-14 and the tube conjecture},pdfauthor={Research notes}}
+\definecolor{ink}{HTML}{172838}
+\definecolor{accent}{HTML}{006964}
+\definecolor{slate}{HTML}{455766}
+\definecolor{warm}{HTML}{944528}
+\definecolor{hair}{HTML}{ACBFBE}
+\color{ink}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\me}[1]{\left\langle #1\right\rangle}
+\newcommand{\noteid}{1987-14}
+\newcommand{\done}{\hfill\textcolor{accent}{$\square$}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{accent}\large #1}\par\nobreak\vspace{-1pt}}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#1}{#2}{\raggedright\fontsize{21}{25}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\source}[1]{\par\addvspace{8pt}\vfill\noindent{\color{hair}\rule{\linewidth}{.6pt}}\par\nobreak{\small\color{slate}#1\par}}
+\newcommand{\book}{\href{https://doi.org/10.1007/b138219}{\emph{Arnold's Problems}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\,\texttt{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{accent}ARNOLD'S PROBLEMS\quad\textcolor{slate}{/}\quad\noteid}
+\fancyhead[R]{\sffamily\small\color{slate}Research notes\quad 13 December 2026}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .65pt\hfill}}
+\fancyfoot[L]{\sffamily\small\color{slate}Proposed proof\quad /\quad Algebraic cut volumes}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.025}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{clip}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\vs}{\href{https://doi.org/10.1007/s40598-020-00151-x}{Vassiliev (2020)}}
+\newcommand{\surv}{\href{https://arxiv.org/abs/2212.07510}{Agranovsky et al.\ (2023)}}
+\heading{Algebraic cut volumes of spherical tubes}{example}
+Arnold asks whether a smooth hypersurface other than a quadric can bound a body whose cut volumes depend algebraically on the hyperplane. The answer is \textbf{yes}. For any $0<\eps<1$, consider Vassiliev's tube
+\[
+ D=\{(x,y)\in\R^3\times\R^2:(|x|-1)^2+|y|^2\le\eps^2\}.
+\]
+Here \emph{algebraic} means that one nonzero polynomial in the hyperplane coefficients and the volume vanishes for every hyperplane and either choice of side. The same polynomial must work across all the different types of cut.
+
+\lead{Geometry.} Write $x=(1+u)\omega$ with $\omega\in S^2$ and $w=(u,y)$ in the closed ball $\bb=B^3_\eps$. Since $1+u>0$, these are smooth product coordinates. The boundary is a connected real-analytic $S^2\times S^2$ with equation
+\[
+ (|x|^2+|y|^2+1-\eps^2)^2=4|x|^2.
+\]
+It meets the $x_1$-axis in four points and misses the origin, ruling out a quadric. The body contains $(\pm e_1,0)$ and omits their midpoint, so it is nonconvex.
+
+\sub{A formula for every hyperplane}
+Let $V$ be the volume in $p\cdot x+q\cdot y\le c$. Put $N=(|p|^2+|q|^2)^{1/2}>0$, $a=|p|/N$, $b=|q|/N$ and $t=c/N$. Rotate each block so the inequality becomes $a x_1+b y_1\le t$. For $a>0$, write $r=1+u$, $d=t-b y_1$ and $z_+=\max(z,0)$. The sphere area element projects to $2\pi\,d\omega_1$ on $[-1,1]$. Thus
+\[
+ r^2\int_{S^2}\one_{\{ar\omega_1\le d\}}\,d\omega
+ =\frac{2\pi r}{a}\big[(d+ar)_+-(d-ar)_+\big].
+\]
+Integrate the two terms separately. For $\sigma=\pm1$ slice $\bb$ at $s=\sigma au-b y_1$. The slice is a disk of area $\pi(\eps^2-s^2)$ centered at $s(\sigma a,-b,0)$, so its mean $r$ is $1+\sigma as$. With $\cl(z)=\min(\eps,\max(-\eps,z))$ this gives
+\[
+ \boxed{\displaystyle V=\frac{2\pi^2}{a}\sum_{\sigma=\pm1}\sigma
+ \int_{\cl(-t-\sigma a)}^\eps
+ (\eps^2-s^2)(1+\sigma as)(t+\sigma a+s)\,ds.} \tag{1}
+\]
+When $a=0$, slice instead at $y_1=s$. The mean of $u^2$ in the disk is $(\eps^2-s^2)/4$, so
+\[
+ V=4\pi^2\int_{-\eps}^{\cl(t)}(\eps^2-s^2)\big[1+(\eps^2-s^2)/4\big]\,ds.
+\]
+
+\lead{One polynomial.} Each endpoint in (1) has three possible expressions. Integrating polynomials gives finitely many rational formulas $f_i(a,t)$. Form the product of $Z-f_i(\pm a,\pm t)$ over the formulas and both independent signs. This monic product is rational in $a^2,t^2$, hence in $p,q,c$. Clearing denominators gives a nonzero polynomial $H(p,q,c,Z)$ vanishing at $Z=V$. Continuity gives the same identity at exceptional directions and tangencies, since hyperplanes have volume zero. Reversing the inequality replaces $t$ by $-t$ up to rotation, so the product covers both volumes.\done
+
+\lead{Check.} The total volume is $16\pi^2(\eps^3/3+\eps^5/15)$. A plane through the origin gives exactly half this value, as central symmetry requires.
+
+\source{\book, Problem 1987-14, p.~62, and commentary, pp.~463--464. The convex question is 1990-27. The tube is due to \vs, \emph{Algebroidally Integrable Bodies}, \S1.1.}
+\newpage
+\heading{The full family of tubes}{tubes}
+\lead{Theorem 1.} For odd $k\ge3$, even $m\ge2$ and $0<\eps<1$, the body
+\[
+ D_{k,m}=\{(x,y)\in\R^k\times\R^m:(|x|-1)^2+|y|^2\le\eps^2\}
+\]
+is algebraically integrable. In particular, $k=3$ gives examples in every odd dimension at least five. For $a>0$ the real cut volume has finitely many rational formulas in the normalized parameters $a,t$ of page~1.
+
+The same coordinates identify the boundary with $S^{k-1}\times S^m$. Its defining quartic is irreducible over $\C$. Indeed, if it factored, one factor would vanish identically on this connected real-analytic boundary by the identity theorem. A proper factor has degree at most three. Its four roots on the $x_1$-axis would force it to vanish at the origin, where the quartic is nonzero.
+
+\sub{Reduce the angular integral to two caps}
+Use the same normalized cut, now with $w=(u,y)\in\bb=B^{m+1}_\eps$, $r=1+u$ and $h=(k-3)/2$. At fixed $r$, the polar measure $r^{k-1}d\omega$ projects onto $v=x_1$ with density $|S^{k-2}|\,r(r^2-v^2)^h$ on $[-r,r]$. This follows by setting $v=r\cos\theta$ in the factor $\sin^{k-2}\theta\,d\theta$. Define the odd polynomial
+\[
+ P_r(z)=|S^{k-2}|\,r\int_0^z(r^2-v^2)^h\,dv .
+\]
+For a signed parameter $\alpha=\pm a\ne0$, set $d_\alpha=(t-b y_1)/\alpha$ and
+\[
+ F(\alpha,t)=\int_{\bb\cap\{\alpha u-b y_1\ge -t-\alpha\}}
+ \big[P_r(d_\alpha)+P_r(r)\big]\,dw .
+ \tag{2}
+\]
+Then $V=F(a,t)+F(-a,t)$. Indeed, with $d=d_a$, the first term starts at $d=-r$ and contributes $P_r(d)+P_r(r)$. At $d=r$ the second starts contributing $-P_r(d)+P_r(r)$, leaving exactly the full angular mass $2P_r(r)$.
+
+\sub{Integrate each cap}
+Rotate the first two coordinates to $s=\alpha u-b y_1$, $z_1=b u+\alpha y_1$ and keep the remaining coordinates. At fixed $s$ the transverse variable $z$ fills an $m$-ball of radius $(\eps^2-s^2)^{1/2}$. The integrand in (2) is polynomial in $s,z$ with coefficients rational in $\alpha,b,t$. Odd powers in any transverse coordinate integrate to zero. A surviving monomial of transverse degree $2j$ contributes a constant times
+\[
+ (\eps^2-s^2)^{m/2+j}.
+\]
+This is a polynomial because $m$ is even. Integrate in $s$ from $\cl(-t-\alpha)$ to $\eps$. Each of the three formulas is even in $b$ by reflection of $y_1$, so substituting $b^2=1-\alpha^2$ gives a rational function of $\alpha,t$. The product on page~1 finishes the proof.\done
+
+\sub{Relation to the conjecture}
+\vs\ established finite branching and asked whether the analytic continuations are algebraic. Here every branch obtained from a real open set lies in the field generated by $\sqrt{|p|^2}$ and $\sqrt{|p|^2+|q|^2}$ over $\R(p,q,c)$. In particular, the small-cap germ and its continuations satisfy an equation of degree at most four in the volume.
+
+\source{This proves the nontrivial cases of Conjecture 2.2 in \surv. When $k=1$ the tube is two disjoint balls. When $m=0$ it is a spherical shell. Both reduce to sums or differences of odd-dimensional ball volumes.}
+\newpage
+\heading{How large must the polynomial be?}{count}
+\lead{Theorem 2.} Fix any tube in Theorem 1. Among all nonzero real polynomials $H(p,q,c,Z)$ vanishing at the cut volume, the least possible degree in $Z$ is \textbf{14} for all hyperplanes and \textbf{12} for hyperplanes meeting the interior. Here $p,q,c$ are the original, unnormalized coefficients. The polynomial may be reducible.
+
+\sub{Which formulas occur?}
+Write $C=\vol(D_{k,m})$. In (2), denote by $T(\alpha,t)$ the integral over the full ball and by $M(\alpha,t)$ the rational formula obtained using the lower endpoint $-t-\alpha$. Use these as rational functions even outside the ranges where they represent cap integrals. Then
+\[
+ F(\alpha,t)=\begin{cases}
+ 0 & t+\alpha\le-\eps,\\
+ M(\alpha,t)& |t+\alpha|<\eps,\\
+ T(\alpha,t)& t+\alpha\ge\eps .
+ \end{cases}
+\]
+Oddness of $P_r$ gives $T(a,t)+T(-a,t)=C$. Reflecting $y_1$ changes the cap for $(-a,-t)$ into the complement of the cap for $(a,t)$, with the same integrand. Consequently
+\[
+ M(a,t)+M(-a,-t)=T(a,t),\qquad T(-a,-t)=T(a,t).
+ \tag{3}
+\]
+The first identity holds initially for $|t+a|<\eps$ and hence as a rational identity. Set $S(a,t)=M(a,t)+M(-a,t)$. It is even in $a$, with $S(a,t)+S(a,-t)=C$.
+
+Since $t+a>t-a$, the following table exhausts the possibilities away from the endpoints. Each row occurs on an open set. Take $\eps<a<1$ and vary $t$ for all rows except the row with two middle terms, which occurs near $t=0$ when $0<a<\eps$.
+
+\begingroup\small\renewcommand{\arraystretch}{1.22}
+\begin{center}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+$F(a,t)$ & $F(-a,t)$ & $V$ & Distinct sign conjugates\\
+\midrule
+Zero & Zero & $0$ & 1\\
+Middle & Zero & $M(a,t)$ & 4\\
+Full & Zero & $T(a,t)$ & 2\\
+Middle & Middle & $S(a,t)$ & 2\\
+Full & Middle & $C-M(a,-t)$ & 4\\
+Full & Full & $C$ & 1\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+
+\sub{The upper bound}
+Take the product of $Z-f$ over the expressions in the third column and their sign conjugates under $(a,t)\mapsto(\pm a,\pm t)$, discarding repetitions. Identities (3) and the symmetry of $S$ give at most the counts shown. Clearing denominators as on page~1 yields degree at most $14$. For interior cuts the constant rows can be dropped, giving at most $12$. Continuity again covers the transition planes.
+
+\lead{Example.} In dimension five the full-ball term follows by integrating (1) with its positive sign and lower limit $-\eps$. It is $T(a,t)=C/2+(8\pi^2\eps^3/3)\,t/a$. Thus even this linear formula in the offset contributes two distinct roots when expressed in the original coefficients.
+
+\source{The count concerns one polynomial valid across all real cuts. Individual analytic branches can have smaller degree. For comparison, \vs, Theorem 2, describes the four analytic continuations of a small cap.}
+\newpage
+\heading{Why the degree bound is sharp}{sharp}
+\sub{Every sign conjugate is required}
+Over $K=\R(p,q,c)$ put $U=\sum p_i^2$ and $W=U+\sum q_j^2$. The quadratic forms $U,W$ are nonassociate irreducibles, since each has rank at least three. Unique factorization gives independent square classes. Thus $K(\sqrt U,\sqrt W)$ has degree four and permits independent sign changes of the two radicals. On $a=\sqrt U/\sqrt W$, $t=c/\sqrt W$ these induce all four sign changes of $(a,t)$.
+
+If $H$ annihilates the volume on a row's open set, substituting its formula gives a field identity. Indeed, a nonzero field element would have a nonzero rational norm, whereas this norm would vanish on an open set after discarding poles. Hence every conjugate of that formula is also a root. It remains to distinguish the roots as functions. We may vary $a,t$ freely on $(0,1)\times\R$.
+
+\sub{Separate the roots at the central cut}
+Write $\ell=k-2$, an odd positive integer. The leading term of $P_r(z)$ is $Lr z^\ell$, where $L=(-1)^h|S^{k-2}|/\ell\ne0$. At $t=0$ the two values $T(a,0)$ and $S(a,0)$ equal $C/2$. For the full-ball formula,
+\[
+ \lim_{a\downarrow0}a^\ell T_t(a,0)
+ =\ell L\int_\bb r\,(-y_1)^{\ell-1}\,dw\ne0 .
+ \tag{4}
+\]
+Here and below the subscript $t$ denotes differentiation. The formula follows by differentiating the polynomial under the integral and using $b\to1$. In contrast, $S$ is the actual volume near $t=0$ for $0<a<\eps$. The tube contains the radius-$\eps$ ball centered at $(e_2,0)$ and lies in the radius-$(1+\eps)$ ball about zero. The central plane passes through both centers. Comparing thin slabs gives, with $\kappa_j$ the unit $j$-ball volume and $j=k+m-1$,
+\[
+ 0<\kappa_j\eps^j\le S_t(a,0)\le\kappa_j(1+\eps)^j .
+\]
+Thus $T(a,\pm t)$ and $S(a,\pm t)$ have four distinct slopes for small $a>0$. This also separates them from the two constants.
+
+For the middle formula, (2) and dominated convergence give
+\[
+ \lim_{a\downarrow0}a^\ell M(a,0)
+ =L\int_{\bb\cap\{y_1\le0\}} r\,(-y_1)^\ell\,dw\ne0 .
+\]
+Indeed, the scaled polynomial stays bounded on $\bb$ and the cap converges up to a null set. Write $X=M(a,0)$. The eight remaining expressions form four pairs under $t\mapsto-t$. At $t=0$ their four values are
+\[
+ X,\qquad C/2-X,\qquad C-X,\qquad C/2+X .
+\]
+Since $|X|\to\infty$, these are distinct for small $a$ and separate from all earlier values. Differentiating (3) and the definition of $S$ gives $2M_t(\pm a,0)=S_t(a,0)\pm T_t(a,0)$. Both are nonzero for small $a$, separating each pair. The table therefore forces all $14$ roots, or $12$ upon restricting to interior cuts.\done
+
+\source{The definition requires a nonzero joint polynomial in the raw coefficients and volume. At a special hyperplane it may specialize to the zero polynomial in $Z$. The formulas on page~1 also give actual values there.}
+\newpage
+\setlength{\parskip}{4.5pt}
+\heading{An extension to iterated tubes}{iteration}
+To treat a tube around the boundary of a tube, as suggested in \vs, Remark 4, we keep track of polynomial weights at each step.
+
+\sub{A closure property}
+Consider compact bodies $K$ for which every polynomial moment
+\[
+ \int_{K\cap\{\xi\cdot w\le t\}} Q(w)\,dw
+\]
+can be evaluated from $\xi,t$ by finitely many arithmetic operations, comparisons and square roots, allowing real constants. For $\xi=0$ the integral is zero or the full moment.
+
+Odd-dimensional balls have this property by the monomial calculation on page~2. To align a unit normal $e$ with $e_1$, use the reflection $I-2vv^{\mathsf T}/|v|^2$ for $v=e-e_1\ne0$ and the identity if $v=0$.
+
+\lead{Proposition.} Suppose $K\subset\R\times\R^d$ has this property and $R+u>0$ for every $(u,y)\in K$. For odd $k\ge3$ the same holds for
+\[
+ L_{R,k}(K)=\{(x,y)\in\R^k\times\R^d:(|x|-R,y)\in K\}.
+\]
+\lead{Proof.} Put $r=R+u$. Rotate only the $x$ coordinates so that the cut reads $A x_1+q\cdot y\le c$, with $A\ge0$. Expand the rotated weight in monomials $x_1^i(x')^\beta y^\gamma$, where $x'=(x_2,\ldots,x_k)$. In the angular integral, any odd exponent in $\beta$ gives zero. Otherwise $|\beta|=2j$ and the weighted density at $x_1=v$ is a constant times
+\[
+ r\,v^i (r^2-v^2)^{(k-3)/2+j} y^\gamma .
+\]
+This has a polynomial primitive $G(v)$ with coefficients polynomial in $u,y$. If $A>0$, set $D=(c-q\cdot y)/A$. The clipped angular integral is
+\[
+ [G(D)-G(-r)]\,\one_{\{D\ge-r\}}
+ -[G(D)-G(r)]\,\one_{\{D\ge r\}}.
+\]
+Both conditions are affine in $u,y$. Expanding the polynomial factors reduces the answer to finitely many monomial integrals on half-space cuts of $K$. For $A=0$, integrate from $-r$ to $r$ on the single cut $q\cdot y\le c$.\done
+
+\sub{A second tube}
+Take $k\ge3$ odd, $d,f\ge2$ even, $0<\delta<\rho$ and $\rho+\delta<1$. Apply $L_{\rho,d+1}$ to $B_\delta^{f+1}$, then $L_{1,k}$ to the result. For $(x,y,z)\in\R^k\times\R^d\times\R^f$ this gives
+\[
+ \left(\sqrt{(|x|-1)^2+|y|^2}-\rho\right)^2+|z|^2\le\delta^2 .
+\]
+Both radial coordinates stay positive, giving a smooth boundary $S^{k-1}\times S^d\times S^f$. Taking $Q=1$ gives algebraic cut volumes by the observation below.
+
+\source{By Tarski--Seidenberg the graph is semialgebraic, a finite union of sets given by polynomial equalities and strict inequalities. Each nonempty set needs a nontrivial equality since the graph has empty interior. Multiplying one such polynomial per set gives a nonzero polynomial vanishing on the graph.}
+\end{document}

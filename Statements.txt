@@ -1,0 +1,552 @@
+Arnold1996.Euclidean.arnold_1996_21_euclidean :
+  (∀ (p : Arnold1996.Euclidean.R3), AnalyticAt ℝ Arnold1996.Euclidean.V p) ∧
+    ContDiff ℝ (↑⊤) Arnold1996.Euclidean.V ∧
+      (∀ (p : ℝ × Arnold1996.Euclidean.R3), AnalyticAt ℝ (fun q => Arnold1996.Euclidean.flow q.1 q.2) p) ∧
+        (∀ (p : Arnold1996.Euclidean.R3), Arnold1996.Euclidean.flow 0 p = p) ∧
+          (∀ (s t : ℝ) (p : Arnold1996.Euclidean.R3),
+              Arnold1996.Euclidean.flow (s + t) p = Arnold1996.Euclidean.flow s (Arnold1996.Euclidean.flow t p)) ∧
+            (∀ (p : Arnold1996.Euclidean.R3) (t : ℝ),
+                HasDerivAt (fun s => Arnold1996.Euclidean.flow s p)
+                  (Arnold1996.Euclidean.V (Arnold1996.Euclidean.flow t p)) t) ∧
+              Arnold1996.Euclidean.AnalyticReverse 1 ∧
+                (∀ (ε : ℝ), 0 < ε → ∃ t, 0 < t ∧ t < ε ∧ Arnold1996.Euclidean.AnalyticReverse t) ∧
+                  (∀ (H : Arnold1996.Euclidean.R3 ≃ₜ Arnold1996.Euclidean.R3),
+                      ¬∀ (t : ℝ) (p : Arnold1996.Euclidean.R3),
+                          H (Arnold1996.Euclidean.flow t p) = Arnold1996.Euclidean.flow (-t) (H p)) ∧
+                    ∀ (H : Arnold1996.Euclidean.R3 → Arnold1996.Euclidean.R3),
+                      ContDiff ℝ 1 H →
+                        Function.Involutive H →
+                          ¬∀ (p : Arnold1996.Euclidean.R3),
+                              (fderiv ℝ H p) (Arnold1996.Euclidean.V p) = -Arnold1996.Euclidean.V (H p)
+Arnold1996.reversible_classification (t : ℝ) :
+  (Arnold1996.TopReversible t ↔ Arnold1996.HasReverser t) ∧ (Arnold1996.TopReversible t ↔ ∃ r, ↑r = t ∧ Odd r.den)
+ArnoldHyper.arnold_2002_3 (D : ℝ) (hD : 1 < D) (f g : ArnoldHyper.Plane D hD) :
+  g ∈ connectedComponent f ↔ ∃ i, ArnoldHyper.CartesianIndex f.fn i ∧ ArnoldHyper.CartesianIndex g.fn i
+ArnoldHyper.arnold_2001_3a (D : ℝ) (f g : ArnoldHyper.Space D) :
+  g ∈ connectedComponent f ↔
+    ∃ i,
+      ArnoldHyper.CartesianIndex (ArnoldHyper.cartesian D f.fn) i ∧
+        ArnoldHyper.CartesianIndex (ArnoldHyper.cartesian D g.fn) i ∧
+          (i = 1 → ((∀ (x : ℝ), 0 < f.fn x) ∧ ∀ (x : ℝ), 0 < g.fn x) ∨ (∀ (x : ℝ), f.fn x < 0) ∧ ∀ (x : ℝ), g.fn x < 0)
+ArnoldHyper.full_classification (D : ℝ) :
+  (∀ (f : ArnoldHyper.Space D), ∃! k, ArnoldHyper.ClassData f k) ∧
+    (∀ (k : ℤ), ArnoldHyper.Allowed D k ↔ ∃ f, ArnoldHyper.ClassData f k) ∧
+      (∀ (f g : ArnoldHyper.Space D),
+          g ∈ connectedComponent f ↔
+            ∃ k,
+              ArnoldHyper.ClassData f k ∧
+                ArnoldHyper.ClassData g k ∧
+                  (k = 0 →
+                    ((∀ (x : ℝ), 0 < f.fn x) ∧ ∀ (x : ℝ), 0 < g.fn x) ∨
+                      (∀ (x : ℝ), f.fn x < 0) ∧ ∀ (x : ℝ), g.fn x < 0)) ∧
+        (ArnoldHyper.Allowed D 0 →
+          ∃ f g,
+            ArnoldHyper.ClassData f 0 ∧
+              ArnoldHyper.ClassData g 0 ∧ (∀ (x : ℝ), 0 < f.fn x) ∧ (∀ (x : ℝ), g.fn x < 0) ∧ g ∉ connectedComponent f)
+ArnoldGerms.formal_1992_5 (A : ℕ → ℝ) (hA : ∀ (n : ℕ), 0 ≤ A n) :
+  ∃ letters,
+    (∀ (a : Bool), PowerSeries.constantCoeff (letters a) = 0 ∧ (PowerSeries.coeff 1) (letters a) ≠ 0) ∧
+      (∀ (w : List Bool),
+          w ≠ [] →
+            PowerSeries.constantCoeff (ArnoldGerms.evaluate letters w) = 0 ∧
+              (ArnoldGerms.evaluate letters w - PowerSeries.X).order < ⊤) ∧
+        ∃ N,
+          StrictMono N ∧
+            (∀ (j : ℕ), 0 < N j) ∧
+              Filter.Tendsto (fun j => ↑(ArnoldGerms.maxMult letters (N j)) / (1 + A (N j))) Filter.atTop Filter.atTop
+ArnoldGerms.analytic_1992_5 (A : ℕ → ℝ) (hA : ∀ (n : ℕ), 0 ≤ A n) :
+  ∃ letters,
+    (∀ (a : Bool),
+        AnalyticAt ℂ (letters a) 0 ∧ letters a 0 = 0 ∧ deriv (letters a) 0 ≠ 0 ∧ ArnoldGerms.LocalInverse (letters a)) ∧
+      (∀ (w : List Bool),
+          w ≠ [] →
+            AnalyticAt ℂ (ArnoldGerms.wordFun letters w) 0 ∧
+              ArnoldGerms.wordFun letters w 0 = 0 ∧ analyticOrderAt (ArnoldGerms.wordFun letters w - id) 0 < ⊤) ∧
+        ∃ N,
+          StrictMono N ∧
+            (∀ (j : ℕ), 0 < N j) ∧
+              Filter.Tendsto (fun j => ↑(ArnoldGerms.maxAnalytic letters (N j)) / (1 + A (N j))) Filter.atTop
+                Filter.atTop
+ArnoldGerms.Higher.analytic_higher_1992_5 (n : ℕ) (A : ℕ → ℝ) (hA : ∀ (i : ℕ), 0 ≤ A i) :
+  ∃ L,
+    (∀ (a : Bool),
+        AnalyticAt ℂ (ArnoldGerms.Higher.letters n L a) 0 ∧
+          ArnoldGerms.Higher.letters n L a 0 = 0 ∧ ArnoldGerms.Higher.Invertible (ArnoldGerms.Higher.letters n L a)) ∧
+      (∀ (w : ArnoldGerms.Word),
+          w ≠ [] →
+            AnalyticAt ℂ (ArnoldGerms.Higher.runSpace (ArnoldGerms.Higher.letters n L) w) 0 ∧
+              ArnoldGerms.Higher.runSpace (ArnoldGerms.Higher.letters n L) w 0 = 0 ∧
+                Module.Finite ℂ (ArnoldGerms.Higher.AnalyticQuotient n L w)) ∧
+        ∃ N,
+          StrictMono N ∧
+            (∀ (j : ℕ), 0 < N j) ∧
+              Filter.Tendsto (fun j => ↑(ArnoldGerms.Higher.analyticMaximum n L (N j)) / (1 + A (N j))) Filter.atTop
+                Filter.atTop
+ArnoldGerms.Disk.inverse_near (d : ℕ) :
+  ∃ U ∈ nhds ArnoldGerms.Disk.Z,
+    IsOpen U ∧
+      ∀ G ∈ U,
+        AnalyticAt ℂ (ArnoldGerms.Disk.psi (2 ^ d)) G ∧
+          (∀ i ≤ 2 ^ d, ‖ArnoldGerms.Disk.psi i G‖ < 3 / 2) ∧
+            (G - ArnoldGerms.Disk.Z ∈ ArnoldGerms.Disk.V 1 →
+              ∀ (r : ℕ), d < r → ArnoldGerms.Disk.SliceInverse (ArnoldGerms.Disk.psi (2 ^ d)) G (ArnoldGerms.Disk.V r))
+ArnoldBracket.analytic_brackets (A : ℕ → ℝ) (hA : ∀ (n : ℕ), 0 ≤ A n) :
+  ∃ g w k,
+    AnalyticAt ℂ g 0 ∧
+      g 0 = 0 ∧
+        (StrictMono fun j => (w j).size) ∧
+          (∀ (j : ℕ),
+              AnalyticAt ℂ (ArnoldBracket.Word.run g (w j)) 0 ∧
+                analyticOrderAt (ArnoldBracket.Word.run g (w j)) 0 = ↑(k j)) ∧
+            Filter.Tendsto (fun j => ↑(k j) / (1 + A (w j).size)) Filter.atTop Filter.atTop
+Arnold1987.arnold_1987_14 : ∃ e, 0 < e ∧ e < 1 ∧ Arnold1987.TubeGeometry e ∧ Arnold1987.AlgebraicCuts e
+Arnold1987.AllDims.algebraic_family {d : ℕ} {e : ℝ} (h : ℕ) (hd : 0 < d) (he : 0 < e) (he1 : e < 1) :
+  ∃ Q,
+    Q ≠ 0 ∧
+      ∀ (p : ℝ) (q : Arnold1987.Transverse (h + 1)) (b : Arnold1987.Transverse d) (c : ℝ),
+        0 < Arnold1987.normAll p q b →
+          (MvPolynomial.eval (Arnold1987.AllDims.vec p q b c (Arnold1987.cutAll e p q b c))) Q = 0 ∧
+            (MvPolynomial.eval (Arnold1987.AllDims.vec p q b c (Arnold1987.upperAll e p q b c))) Q = 0
+Arnold1987.AllDims.sharp_family {d : ℕ} {e : ℝ} (h : ℕ) (hd : 0 < d) (he : 0 < e) (he1 : e < 1) (both : Bool) :
+  IsLeast (Arnold1987.AllDims.degrees h d e false both) 12 ∧ IsLeast (Arnold1987.AllDims.degrees h d e true both) 14
+Arnold1987.Iter.good_lift {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [MeasureTheory.MeasureSpace E] [BorelSpace E] [MeasureTheory.IsLocallyFiniteMeasure MeasureTheory.volume] (h : ℕ)
+  (R : ℝ) {K : Set (ℝ × E)} (hK : IsCompact K) (hr : ∀ w ∈ K, 0 < R + w.1) (hk : Arnold1987.Iter.Good K) :
+  Arnold1987.Iter.Good (Arnold1987.Iter.lift h R K)
+Arnold1987.Iter.double_algebraic (h d f : ℕ) {ρ δ : ℝ} (hd : 0 < δ) (hp : δ < ρ) (hr : ρ + δ < 1) {ι : Type} [Fintype ι]
+  (b : Module.Basis ι ℝ (Arnold1987.Iter.Ambient h d f)) :
+  ∃ P,
+    P ≠ 0 ∧
+      ∀ (B : Arnold1987.Iter.Ambient h d f →ₗ[ℝ] ℝ) (t z : ℝ),
+        z = MeasureTheory.volume.real (Arnold1987.Iter.doubleTube h d f ρ δ ∩ {y | B y ≤ t}) ∨
+            z = MeasureTheory.volume.real (Arnold1987.Iter.doubleTube h d f ρ δ ∩ {y | t ≤ B y}) →
+          (MvPolynomial.eval (Arnold1987.Iter.cutArgs b B t z)) P = 0
+Arnold1987.AllDims.small_cap_continuations (h : ℕ) {d : ℕ} (hd : 0 < d) {e : ℝ} (he : 0 < e) (he1 : e < 1) :
+  (Arnold1987.AllDims.smallCap e).Nonempty ∧
+    IsOpen (Arnold1987.AllDims.smallCap e) ∧
+      AnalyticOnNhd ℝ (Arnold1987.AllDims.volumeFn e) (Arnold1987.AllDims.smallCap e) ∧
+        (∀ x ∈ Arnold1987.AllDims.smallCap e,
+            ∃ U f,
+              Arnold1987.AllDims.CapContinuation e U f ∧
+                Arnold1987.AllDims.complexify x ∈ U ∧
+                  AnalyticOnNhd ℂ f U ∧
+                    ∀ᶠ (y : Arnold1987.AllDims.Param h d → ℝ) in nhds x,
+                      f (Arnold1987.AllDims.complexify y) = ↑(Arnold1987.AllDims.volumeFn e y)) ∧
+          ∃ Q,
+            Q ≠ 0 ∧
+              MvPolynomial.degreeOf (Sum.inl 2) Q ≤ 4 ∧
+                (∀ x ∈ Arnold1987.AllDims.smallCap e,
+                    (MvPolynomial.eval (Arnold1987.AllDims.attachZ x (Arnold1987.AllDims.volumeFn e x))) Q = 0) ∧
+                  have P := (MvPolynomial.map Complex.ofRealHom) Q;
+                  P ≠ 0 ∧
+                    MvPolynomial.degreeOf (Sum.inl 2) P ≤ 4 ∧
+                      ∀ (U : Set (Arnold1987.AllDims.ComplexParams h d)) (f : Arnold1987.AllDims.ComplexParams h d → ℂ),
+                        Arnold1987.AllDims.CapContinuation e U f →
+                          ∀ z ∈ U, (MvPolynomial.eval (Arnold1987.AllDims.attachZ z (f z))) P = 0
+Arnold1987.Iter.double_geometry {ρ δ : ℝ} (h d f : ℕ) (hf : 0 < f) (hp : 0 < δ) (hρ : δ < ρ) (hs : ρ + δ < 1) :
+  Arnold1987.Iter.DoubleGeometry h d f ρ δ
+ArnoldGerms.Approx.Stages.disk_limit_growth (A : ℕ → ℝ) (hA : ∀ (n : ℕ), 0 ≤ A n) :
+  (∀ (a : Bool),
+      ArnoldGerms.Anal (ArnoldGerms.Approx.Stages.output A a) ∧
+        ArnoldGerms.Approx.Stages.output A a 0 = 0 ∧
+          deriv (ArnoldGerms.Approx.Stages.output A a) 0 ≠ 0 ∧
+            ArnoldGerms.LocalInverse (ArnoldGerms.Approx.Stages.output A a)) ∧
+    (∀ (w : ArnoldGerms.Word),
+        w ≠ [] → analyticOrderAt (ArnoldGerms.wordFun (ArnoldGerms.Approx.Stages.output A) w - id) 0 < ⊤) ∧
+      (StrictMono fun j => (ArnoldGerms.Controlled.seq A j).len) ∧
+        Filter.Tendsto
+          (fun j =>
+            ↑(ArnoldGerms.maxAnalytic (ArnoldGerms.Approx.Stages.output A) (ArnoldGerms.Controlled.seq A j).len) /
+              (1 + A (ArnoldGerms.Controlled.seq A j).len))
+          Filter.atTop Filter.atTop
+ArnoldHyper.retracts_exponential {D : ℝ} (hD : 1 < D) (f : ArnoldHyper.Space D) : ArnoldHyper.RetractsOntoCircle f
+ArnoldHyper.both_null_lines {D : ℝ} (f : ArnoldHyper.Space D) :
+  ∃ α β,
+    Continuous α ∧
+      Continuous β ∧
+        (∀ (x : ℝ), 0 < α x - β x ∧ α x - β x < Real.pi) ∧
+          (∀ (x : ℝ), α (x + 2 * Real.pi) = α x + ArnoldHyper.crossIndex D f.fn * (2 * Real.pi)) ∧
+            (∀ (x : ℝ), β (x + 2 * Real.pi) = β x + ArnoldHyper.crossIndex D f.fn * (2 * Real.pi)) ∧
+              ∀ (x θ : ℝ),
+                ((fderiv ℝ (fderiv ℝ (ArnoldHyper.cartesian D f.fn)) (Complex.exp (↑x * Complex.I)))
+                        (Complex.exp (↑θ * Complex.I)))
+                      (Complex.exp (↑θ * Complex.I)) =
+                    0 ↔
+                  (∃ k, θ = α x + ↑k * Real.pi) ∨ ∃ k, θ = β x + ↑k * Real.pi
+Arnold1987.All.tube_geometry (h d : ℕ) (hd : 0 < d) {e : ℝ} (he : 0 < e) (he1 : e < 1) :
+  Arnold1987.All.TubeGeometry h d e
+Arnold1987.Boundary.irreducible_boundary (h d : ℕ) {e : ℝ} (he : 0 < e) (he1 : e < 1) :
+  Irreducible (Arnold1987.Boundary.quartic (2 * h + 1) (2 * d) ↑e) ∧
+    frontier (Arnold1987.tubeAll h (d + 1) e) =
+      {w |
+        (MvPolynomial.eval (Arnold1987.Boundary.coordinates w)) (Arnold1987.Boundary.quartic (2 * h + 1) (2 * d) ↑e) =
+          0}
+Arnold1987.Orthogonal.orthogonal_closed {e : ℝ} (he : 0 < e) (he1 : e < 1) (v : Arnold1987.Input)
+  (hw : 0 < (MvPolynomial.eval v) Arnold1987.W) (ha : Arnold1987.normalA v = 0) :
+  Arnold1987.cutVolume e v =
+    4 * Real.pi ^ 2 *
+      (Arnold1987.Orthogonal.primitive e (Arnold1987.Orthogonal.clip e (Arnold1987.offset v)) -
+        Arnold1987.Orthogonal.primitive e (-e))
+Arnold1987.Orthogonal.total_volume {e : ℝ} (he : 0 < e) (he1 : e < 1) :
+  MeasureTheory.volume.real (Arnold1987.tube e) = 16 * Real.pi ^ 2 * (e ^ 3 / 3 + e ^ 5 / 15)
+Arnold1987.Orthogonal.central_halves {e : ℝ} (he : 0 < e) (he1 : e < 1) (v : Arnold1987.Input)
+  (hw : 0 < (MvPolynomial.eval v) Arnold1987.W) (hc : v 5 = 0) :
+  Arnold1987.cutVolume e v = MeasureTheory.volume.real (Arnold1987.tube e) / 2 ∧
+    Arnold1987.upperVolume e v = MeasureTheory.volume.real (Arnold1987.tube e) / 2
+ArnoldGerms.Approx.Stages.disk_construction (A : ℕ → ℝ) :
+  ArnoldGerms.Approx.Stages.F A 0 = ArnoldGerms.Disk.Z ∧
+    ArnoldGerms.Approx.Stages.finalMap A - ArnoldGerms.Disk.Z ∈ ArnoldGerms.Disk.V 1 ∧
+      Filter.Tendsto (ArnoldGerms.Approx.Stages.F A) Filter.atTop (nhds (ArnoldGerms.Approx.Stages.finalMap A)) ∧
+        ∀ (j : ℕ),
+          ArnoldGerms.Approx.Stages.F A j - ArnoldGerms.Disk.Z ∈ ArnoldGerms.Disk.V 1 ∧
+            ArnoldGerms.Approx.Stages.F A (j + 1) - ArnoldGerms.Approx.Stages.F A j ∈
+                ArnoldGerms.Disk.V (ArnoldGerms.Controlled.seq A (j + 1)).d ∧
+              ‖ArnoldGerms.Approx.Stages.F A (j + 1) - ArnoldGerms.Approx.Stages.F A j‖ < (1 / 2) ^ (j + 2) ∧
+                Odd (ArnoldGerms.Controlled.seq A (j + 1)).d ∧
+                  ArnoldGerms.Approx.Stages.timeValue A j ≠ 0 ∧
+                    (∀ᶠ (z : ℂ) in nhds 0,
+                        ArnoldGerms.Ordinary.W (ArnoldGerms.Approx.Stages.F A j).coe (ArnoldGerms.Controlled.seq A j).t
+                            z =
+                          z) ∧
+                      ∀ᶠ (z : ℂ) in nhds 0,
+                        ArnoldGerms.Ordinary.W (ArnoldGerms.Approx.Stages.F A (j + 1)).coe
+                            (ArnoldGerms.Controlled.seq A j).t z =
+                          ArnoldGerms.Flow.P (ArnoldGerms.Controlled.seq A (j + 1)).d
+                            (ArnoldGerms.Approx.Stages.timeValue A j) z
+ArnoldGerms.Disk.solve_cancelled {r : ℕ} {F : ArnoldGerms.Disk.D → ArnoldGerms.Disk.D} {x : ArnoldGerms.Disk.D}
+  (hr : Odd r) (hx : F x = ArnoldGerms.Disk.Z) (hi : ArnoldGerms.Disk.SliceInverse F x (ArnoldGerms.Disk.V r)) :
+  ∃ G,
+    Filter.Tendsto G (nhds 0) (nhds x) ∧
+      (∀ (t : ℂ), G t - x ∈ ArnoldGerms.Disk.V r) ∧
+        ∀ᶠ (t : ℂ) in nhds 0,
+          F (G t) = ArnoldGerms.Disk.perturbation r t ∧
+            ArnoldGerms.Disk.psi (2 ^ r) (F (G t)) = ArnoldGerms.Disk.Z ∧
+              ∀ (z : ℂ), ‖z‖ ≤ 1 → (F (G t)).coe z = ArnoldGerms.Flow.P r t z
+ArnoldGerms.Higher.analytic_multiplicity (n : ℕ) {L : Bool → ArnoldGerms.Fn} {w : ArnoldGerms.Word} (hw : w ≠ [])
+  (ha : ArnoldGerms.Anal (ArnoldGerms.wordFun L w)) (hf : analyticOrderAt (ArnoldGerms.wordFun L w - id) 0 < ⊤) :
+  Module.Finite ℂ (ArnoldGerms.Higher.AnalyticQuotient n L w) ∧
+    Module.finrank ℂ (ArnoldGerms.Higher.AnalyticQuotient n L w) = analyticOrderNatAt (ArnoldGerms.wordFun L w - id) 0
+ArnoldHyper.exponential_realization (D : ℝ) (hd : 1 < D) (m : ℤ) (hm : 2 ≤ m) :
+  ∃! c,
+    ArnoldHyper.ExpModel.mean D c = 1 / ↑m ∧
+      have F := ArnoldHyper.rebuild D (ArnoldHyper.ExpModel.u D c) (ArnoldHyper.ExpModel.L D c);
+      ArnoldHyper.Hyper D F ∧
+        ArnoldHyper.turn D F = ↑m * (2 * Real.pi) ∧
+          ArnoldHyper.crossIndex D F = 1 - ↑m / 2 ∧ ∀ (s : ℝ), (ArnoldHyper.roots F s).ncard = (2 * m).toNat
+structure ArnoldHyper.ClassData {D : ℝ} (f : ArnoldHyper.Space D) (k : ℤ) : Prop
+number of parameters: 3
+fields:
+  ArnoldHyper.ClassData.allowed : ArnoldHyper.Allowed D k
+  ArnoldHyper.ClassData.index : ∀ (i : ℝ), ArnoldHyper.CartesianIndex (ArnoldHyper.cartesian D f.fn) i ↔ i = 1 - ↑k / 2
+  ArnoldHyper.ClassData.count : ∀ (s : ℝ),
+      (ArnoldHyper.roots f.fn s).Finite ∧ (ArnoldHyper.roots f.fn s).ncard = 2 * k.natAbs
+  ArnoldHyper.ClassData.point : k = 0 → ContractibleSpace ↑(connectedComponent f)
+  ArnoldHyper.ClassData.circle : k ≠ 0 → ArnoldHyper.RetractsOntoCircle f
+constructor:
+  ArnoldHyper.ClassData.mk {D : ℝ} {f : ArnoldHyper.Space D} {k : ℤ} (allowed : ArnoldHyper.Allowed D k)
+    (index : ∀ (i : ℝ), ArnoldHyper.CartesianIndex (ArnoldHyper.cartesian D f.fn) i ↔ i = 1 - ↑k / 2)
+    (count : ∀ (s : ℝ), (ArnoldHyper.roots f.fn s).Finite ∧ (ArnoldHyper.roots f.fn s).ncard = 2 * k.natAbs)
+    (point : k = 0 → ContractibleSpace ↑(connectedComponent f)) (circle : k ≠ 0 → ArnoldHyper.RetractsOntoCircle f) :
+    ArnoldHyper.ClassData f k
+def ArnoldHyper.Allowed : ℝ → ℤ → Prop :=
+fun D k => 1 < D ∧ 2 ≤ k ∨ 0 < D ∧ D < 1 ∧ k = 0 ∨ D < 0 ∧ k ≤ 0
+def Arnold1987.AllDims.degrees : ℕ → ℕ → ℝ → Bool → Bool → Set ℕ :=
+fun h d e allCuts both =>
+  {n | ∃ Q, Q ≠ 0 ∧ Arnold1987.AllDims.Relation e allCuts both Q ∧ MvPolynomial.degreeOf (Sum.inl 2) Q = n}
+def Arnold1987.AllDims.Relation : {h d : ℕ} → ℝ → Bool → Bool → Arnold1987.AllDims.RawHD h d → Prop :=
+fun {h d} e allCuts both Q =>
+  ∀ (p : ℝ) (q : Arnold1987.Transverse (h + 1)) (b : Arnold1987.Transverse d) (c : ℝ),
+    0 < Arnold1987.normAll p q b →
+      allCuts = true ∨ Arnold1987.AllDims.Cross e p q b c →
+        ∀ (z : ℝ),
+          z = Arnold1987.cutAll e p q b c ∨ both = true ∧ z = Arnold1987.upperAll e p q b c →
+            (MvPolynomial.eval (Arnold1987.AllDims.vec p q b c z)) Q = 0
+def Arnold1987.AllDims.Cross : {h d : ℕ} → ℝ → ℝ → Arnold1987.Transverse (h + 1) → Arnold1987.Transverse d → ℝ → Prop :=
+fun {h d} e p q b c => ∃ w ∈ interior (Arnold1987.tubeAll h d e), p * w.1.1 + inner ℝ q w.1.2 + inner ℝ b w.2 = c
+def Arnold1987.Iter.Good : {E : Type} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → [MeasureTheory.MeasureSpace E] → Set E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureTheory.MeasureSpace E] K =>
+  ∀ {X : Type} {A : (X → ℝ) → Prop} (B : X → E →ₗ[ℝ] ℝ) (t : X → ℝ) (w : X → E → ℝ),
+    (∀ (y : E), Arnold1987.Iter.Built A fun x => (B x) y) →
+      Arnold1987.Iter.Built A t →
+        Arnold1987.Iter.Weight A E w → Arnold1987.Iter.Built A fun x => Arnold1987.Iter.moment K (B x) (t x) (w x)
+def Arnold1987.Iter.cutArgs : {E ι : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] → Module.Basis ι ℝ E → (E →ₗ[ℝ] ℝ) → ℝ → ℝ → Option (Option ι) → ℝ :=
+fun {E ι} [NormedAddCommGroup E] [NormedSpace ℝ E] b B t z i => i.elim z fun j => j.elim t fun k => B (b k)
+def ArnoldHyper.RetractsOntoCircle : {D : ℝ} → ArnoldHyper.Space D → Prop :=
+fun {D} f =>
+  ∃ S ⊆ connectedComponent f,
+    Nonempty (Circle ≃ₜ ↑S) ∧
+      ∃ H,
+        Continuous H ∧
+          (∀ (p : ↑(Set.Icc 0 1) × ↑(connectedComponent f)), H p ∈ connectedComponent f) ∧
+            (∀ (x : ↑(connectedComponent f)), H (⟨0, ArnoldHyper.RetractsOntoCircle._proof_1⟩, x) = ↑x) ∧
+              (∀ (x : ↑(connectedComponent f)), H (⟨1, ArnoldHyper.RetractsOntoCircle._proof_2⟩, x) ∈ S) ∧
+                ∀ (t : ↑(Set.Icc 0 1)) (x : ↑(connectedComponent f)), ↑x ∈ S → H (t, x) = ↑x
+Arnold1987.tube_nonconvex {e : ℝ} (he : 0 < e) (he1 : e < 1) : ¬Convex ℝ (Arnold1987.tube e)
+Arnold1987.tubeQuartic_analytic (e : ℝ) (w : Arnold1987.D5) : AnalyticAt ℝ (Arnold1987.tubeQuartic e) w
+Arnold1987.all_nonconvex (h d : ℕ) {e : ℝ} (he : 0 < e) (he1 : e < 1) : ¬Convex ℝ (Arnold1987.tubeAll h d e)
+Arnold1987.volume_reduction {e : ℝ} (he : 0 < e) (he1 : e < 1) (v : Arnold1987.Input)
+  (hw : 0 < (MvPolynomial.eval v) Arnold1987.W) (ha : 0 < Arnold1987.normalA v) :
+  Arnold1987.cutVolume e v = Arnold1987.reduced e (Arnold1987.normalA v) (Arnold1987.offset v)
+structure Arnold1987.TubeGeometry (e : ℝ) : Prop
+number of parameters: 1
+fields:
+  Arnold1987.TubeGeometry.compact : IsCompact (Arnold1987.tube e)
+  Arnold1987.TubeGeometry.interior_nonempty : (interior (Arnold1987.tube e)).Nonempty
+  Arnold1987.TubeGeometry.smooth : ContDiff ℝ (↑⊤) (Arnold1987.tubeQuartic e)
+  Arnold1987.TubeGeometry.sublevel : Arnold1987.tube e = {w | Arnold1987.tubeQuartic e w ≤ 0}
+  Arnold1987.TubeGeometry.boundary : frontier (Arnold1987.tube e) = {w | Arnold1987.tubeQuartic e w = 0}
+  Arnold1987.TubeGeometry.regular : ∀ w ∈ frontier (Arnold1987.tube e),
+      Function.Surjective ⇑(fderiv ℝ (Arnold1987.tubeQuartic e) w)
+  Arnold1987.TubeGeometry.not_quadric : ¬∃ Q L c, frontier (Arnold1987.tube e) = {w | Q w + L w + c = 0}
+  Arnold1987.TubeGeometry.path : IsPathConnected (Arnold1987.tube e)
+  Arnold1987.TubeGeometry.boundary_path : IsPathConnected (frontier (Arnold1987.tube e))
+  Arnold1987.TubeGeometry.topology : Nonempty
+      (↑(Arnold1987.roundSphere 1) × ↑(Arnold1987.roundBall e) ≃ₜ ↑(Arnold1987.tube e))
+  Arnold1987.TubeGeometry.boundary_topology : Nonempty
+      (↑(Arnold1987.roundSphere 1) × ↑(Arnold1987.roundSphere e) ≃ₜ ↑(frontier (Arnold1987.tube e)))
+constructor:
+  Arnold1987.TubeGeometry.mk {e : ℝ} (compact : IsCompact (Arnold1987.tube e))
+    (interior_nonempty : (interior (Arnold1987.tube e)).Nonempty) (smooth : ContDiff ℝ (↑⊤) (Arnold1987.tubeQuartic e))
+    (sublevel : Arnold1987.tube e = {w | Arnold1987.tubeQuartic e w ≤ 0})
+    (boundary : frontier (Arnold1987.tube e) = {w | Arnold1987.tubeQuartic e w = 0})
+    (regular : ∀ w ∈ frontier (Arnold1987.tube e), Function.Surjective ⇑(fderiv ℝ (Arnold1987.tubeQuartic e) w))
+    (not_quadric : ¬∃ Q L c, frontier (Arnold1987.tube e) = {w | Q w + L w + c = 0})
+    (path : IsPathConnected (Arnold1987.tube e)) (boundary_path : IsPathConnected (frontier (Arnold1987.tube e)))
+    (topology : Nonempty (↑(Arnold1987.roundSphere 1) × ↑(Arnold1987.roundBall e) ≃ₜ ↑(Arnold1987.tube e)))
+    (boundary_topology :
+      Nonempty (↑(Arnold1987.roundSphere 1) × ↑(Arnold1987.roundSphere e) ≃ₜ ↑(frontier (Arnold1987.tube e)))) :
+    Arnold1987.TubeGeometry e
+def Arnold1987.AlgebraicCuts : ℝ → Prop :=
+fun e =>
+  ∃ Q,
+    Q ≠ 0 ∧
+      ∀ (v : Arnold1987.Input),
+        0 < (MvPolynomial.eval v) Arnold1987.W →
+          (MvPolynomial.eval (Arnold1987.withValue v (Arnold1987.cutVolume e v))) Q = 0 ∧
+            (MvPolynomial.eval (Arnold1987.withValue v (Arnold1987.upperVolume e v))) Q = 0
+def Arnold1987.tube : ℝ → Set Arnold1987.D5 :=
+fun e => {w | Arnold1987.tubeFn w.1 w.2 ≤ e ^ 2}
+def Arnold1987.tubeFn : Arnold1987.D3 → Arnold1987.D2 → ℝ :=
+fun x y => (√(Arnold1987.sq3 x) - 1) ^ 2 + Arnold1987.sq2 y
+def Arnold1987.cutVolume : ℝ → Arnold1987.Input → ℝ :=
+fun e v => MeasureTheory.volume.real (Arnold1987.sectionSet e v)
+def Arnold1987.tubeAll : (h d : ℕ) → ℝ → Set (Arnold1987.XY h d) :=
+fun h d e => {w | (√(w.1.1 ^ 2 + ‖w.1.2‖ ^ 2) - 1) ^ 2 + ‖w.2‖ ^ 2 ≤ e ^ 2}
+def Arnold1987.cutAll : {h d : ℕ} → ℝ → ℝ → Arnold1987.Transverse (h + 1) → Arnold1987.Transverse d → ℝ → ℝ :=
+fun {h d} e p q b c =>
+  MeasureTheory.volume.real (Arnold1987.tubeAll h d e ∩ {w | p * w.1.1 + inner ℝ q w.1.2 + inner ℝ b w.2 ≤ c})
+def Arnold1987.upperAll : {h d : ℕ} → ℝ → ℝ → Arnold1987.Transverse (h + 1) → Arnold1987.Transverse d → ℝ → ℝ :=
+fun {h d} e p q b c =>
+  MeasureTheory.volume.real (Arnold1987.tubeAll h d e ∩ {w | c ≤ p * w.1.1 + inner ℝ q w.1.2 + inner ℝ b w.2})
+def Arnold1987.normAll : {h d : ℕ} → ℝ → Arnold1987.Transverse (h + 1) → Arnold1987.Transverse d → ℝ :=
+fun {h d} p q b => √(p ^ 2 + ‖q‖ ^ 2 + ‖b‖ ^ 2)
+def Arnold1987.AllDims.smallCap : {h d : ℕ} → ℝ → Set (Arnold1987.AllDims.Param h d → ℝ) :=
+fun {h d} e =>
+  {x |
+    have N :=
+      Arnold1987.normAll (Arnold1987.AllDims.axialP x) (Arnold1987.AllDims.firstQ x) (Arnold1987.AllDims.secondB x);
+    have a :=
+      Arnold1987.aAll (Arnold1987.AllDims.axialP x) (Arnold1987.AllDims.firstQ x) (Arnold1987.AllDims.secondB x);
+    have t := Arnold1987.AllDims.offsetC x / N;
+    0 < N ∧ 0 < a ∧ -e < t + a ∧ t + a < e ∧ t - a < -e}
+inductive Arnold1987.AllDims.CapContinuation : {h d : ℕ} →
+  ℝ → Set (Arnold1987.AllDims.ComplexParams h d) → (Arnold1987.AllDims.ComplexParams h d → ℂ) → Prop
+number of parameters: 3
+constructors:
+Arnold1987.AllDims.CapContinuation.start : ∀ {h d : ℕ} {e : ℝ} {U : Set (Arnold1987.AllDims.Param h d → ℂ)}
+  {f : (Arnold1987.AllDims.Param h d → ℂ) → ℂ},
+  IsOpen U →
+    IsPreconnected U →
+      AnalyticOnNhd ℂ f U →
+        ∀ x ∈ Arnold1987.AllDims.smallCap e,
+          Arnold1987.AllDims.complexify x ∈ U →
+            (∀ᶠ (y : Arnold1987.AllDims.Param h d → ℝ) in nhds x,
+                f (Arnold1987.AllDims.complexify y) = ↑(Arnold1987.AllDims.volumeFn e y)) →
+              Arnold1987.AllDims.CapContinuation e U f
+Arnold1987.AllDims.CapContinuation.step : ∀ {h d : ℕ} {e : ℝ} {U V : Set (Arnold1987.AllDims.ComplexParams h d)}
+  {f g : Arnold1987.AllDims.ComplexParams h d → ℂ},
+  Arnold1987.AllDims.CapContinuation e U f →
+    IsOpen V →
+      IsPreconnected V → AnalyticOnNhd ℂ g V → ∀ z ∈ U ∩ V, f =ᶠ[nhds z] g → Arnold1987.AllDims.CapContinuation e V g
+inductive Arnold1987.Iter.Built : {X : Type} → ((X → ℝ) → Prop) → (X → ℝ) → Prop
+number of parameters: 2
+constructors:
+Arnold1987.Iter.Built.atom : ∀ {X : Type} {A : (X → ℝ) → Prop} {f : X → ℝ}, A f → Arnold1987.Iter.Built A f
+Arnold1987.Iter.Built.const : ∀ {X : Type} {A : (X → ℝ) → Prop} (c : ℝ), Arnold1987.Iter.Built A fun x => c
+Arnold1987.Iter.Built.add : ∀ {X : Type} {A : (X → ℝ) → Prop} {f g : X → ℝ},
+  Arnold1987.Iter.Built A f → Arnold1987.Iter.Built A g → Arnold1987.Iter.Built A fun x => f x + g x
+Arnold1987.Iter.Built.mul : ∀ {X : Type} {A : (X → ℝ) → Prop} {f g : X → ℝ},
+  Arnold1987.Iter.Built A f → Arnold1987.Iter.Built A g → Arnold1987.Iter.Built A fun x => f x * g x
+Arnold1987.Iter.Built.inv : ∀ {X : Type} {A : (X → ℝ) → Prop} {f : X → ℝ},
+  Arnold1987.Iter.Built A f → Arnold1987.Iter.Built A fun x => (f x)⁻¹
+Arnold1987.Iter.Built.sqrt : ∀ {X : Type} {A : (X → ℝ) → Prop} {f : X → ℝ},
+  Arnold1987.Iter.Built A f → Arnold1987.Iter.Built A fun x => √(f x)
+Arnold1987.Iter.Built.cond : ∀ {X : Type} {A : (X → ℝ) → Prop} {p f g : X → ℝ},
+  Arnold1987.Iter.Built A p →
+    Arnold1987.Iter.Built A f →
+      Arnold1987.Iter.Built A g → Arnold1987.Iter.Built A fun x => if 0 < p x then f x else g x
+inductive Arnold1987.Iter.Weight : {X : Type} →
+  ((X → ℝ) → Prop) → (E : Type) → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (X → E → ℝ) → Prop
+number of parameters: 5
+constructors:
+Arnold1987.Iter.Weight.coeff : ∀ {X : Type} {A : (X → ℝ) → Prop} {E : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : X → ℝ}, Arnold1987.Iter.Built A f → Arnold1987.Iter.Weight A E fun x x_1 => f x
+Arnold1987.Iter.Weight.lin : ∀ {X : Type} {A : (X → ℝ) → Prop} {E : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] (l : E →ₗ[ℝ] ℝ), Arnold1987.Iter.Weight A E fun x z => l z
+Arnold1987.Iter.Weight.add : ∀ {X : Type} {A : (X → ℝ) → Prop} {E : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f g : X → E → ℝ},
+  Arnold1987.Iter.Weight A E f → Arnold1987.Iter.Weight A E g → Arnold1987.Iter.Weight A E fun x z => f x z + g x z
+Arnold1987.Iter.Weight.mul : ∀ {X : Type} {A : (X → ℝ) → Prop} {E : Type} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f g : X → E → ℝ},
+  Arnold1987.Iter.Weight A E f → Arnold1987.Iter.Weight A E g → Arnold1987.Iter.Weight A E fun x z => f x z * g x z
+def Arnold1987.Iter.doubleTube : (h d f : ℕ) → ℝ → ℝ → Set (Arnold1987.Iter.Ambient h d f) :=
+fun h d f ρ δ =>
+  Arnold1987.Iter.lift h 1 {w | ((w.1, w.2.1), w.2.2) ∈ Arnold1987.Iter.lift d ρ (Arnold1987.Iter.ball f δ)}
+structure Arnold1987.Iter.DoubleGeometry (h d f : ℕ) (ρ δ : ℝ) : Prop
+number of parameters: 5
+fields:
+  Arnold1987.Iter.DoubleGeometry.compact : IsCompact (Arnold1987.Iter.doubleTube h d f ρ δ)
+  Arnold1987.Iter.DoubleGeometry.interior_nonempty : (interior (Arnold1987.Iter.doubleTube h d f ρ δ)).Nonempty
+  Arnold1987.Iter.DoubleGeometry.smooth : ∀ w ∈ Arnold1987.Iter.doubleTube h d f ρ δ,
+      ContDiffAt ℝ (↑⊤) (Arnold1987.Iter.doubleFn ρ) w
+  Arnold1987.Iter.DoubleGeometry.sublevel : Arnold1987.Iter.doubleTube h d f ρ δ =
+      {w | Arnold1987.Iter.doubleFn ρ w ≤ δ ^ 2}
+  Arnold1987.Iter.DoubleGeometry.boundary : frontier (Arnold1987.Iter.doubleTube h d f ρ δ) =
+      {w | Arnold1987.Iter.doubleFn ρ w = δ ^ 2}
+  Arnold1987.Iter.DoubleGeometry.regular : ∀ w ∈ frontier (Arnold1987.Iter.doubleTube h d f ρ δ),
+      Function.Surjective ⇑(fderiv ℝ (Arnold1987.Iter.doubleFn ρ) w)
+  Arnold1987.Iter.DoubleGeometry.not_quadric : ¬∃ Q L c,
+        frontier (Arnold1987.Iter.doubleTube h d f ρ δ) = {w | Q w + L w + c = 0}
+  Arnold1987.Iter.DoubleGeometry.path : IsPathConnected (Arnold1987.Iter.doubleTube h d f ρ δ)
+  Arnold1987.Iter.DoubleGeometry.boundary_path : IsPathConnected (frontier (Arnold1987.Iter.doubleTube h d f ρ δ))
+  Arnold1987.Iter.DoubleGeometry.topology : Nonempty
+      (Arnold1987.Iter.Factors h d (Arnold1987.All.roundBall f δ) ≃ₜ ↑(Arnold1987.Iter.doubleTube h d f ρ δ))
+  Arnold1987.Iter.DoubleGeometry.boundary_topology : Nonempty
+      (Arnold1987.Iter.Factors h d (Arnold1987.All.roundSphere f δ) ≃ₜ
+        ↑(frontier (Arnold1987.Iter.doubleTube h d f ρ δ)))
+constructor:
+  Arnold1987.Iter.DoubleGeometry.mk {h d f : ℕ} {ρ δ : ℝ} (compact : IsCompact (Arnold1987.Iter.doubleTube h d f ρ δ))
+    (interior_nonempty : (interior (Arnold1987.Iter.doubleTube h d f ρ δ)).Nonempty)
+    (smooth : ∀ w ∈ Arnold1987.Iter.doubleTube h d f ρ δ, ContDiffAt ℝ (↑⊤) (Arnold1987.Iter.doubleFn ρ) w)
+    (sublevel : Arnold1987.Iter.doubleTube h d f ρ δ = {w | Arnold1987.Iter.doubleFn ρ w ≤ δ ^ 2})
+    (boundary : frontier (Arnold1987.Iter.doubleTube h d f ρ δ) = {w | Arnold1987.Iter.doubleFn ρ w = δ ^ 2})
+    (regular :
+      ∀ w ∈ frontier (Arnold1987.Iter.doubleTube h d f ρ δ),
+        Function.Surjective ⇑(fderiv ℝ (Arnold1987.Iter.doubleFn ρ) w))
+    (not_quadric : ¬∃ Q L c, frontier (Arnold1987.Iter.doubleTube h d f ρ δ) = {w | Q w + L w + c = 0})
+    (path : IsPathConnected (Arnold1987.Iter.doubleTube h d f ρ δ))
+    (boundary_path : IsPathConnected (frontier (Arnold1987.Iter.doubleTube h d f ρ δ)))
+    (topology :
+      Nonempty (Arnold1987.Iter.Factors h d (Arnold1987.All.roundBall f δ) ≃ₜ ↑(Arnold1987.Iter.doubleTube h d f ρ δ)))
+    (boundary_topology :
+      Nonempty
+        (Arnold1987.Iter.Factors h d (Arnold1987.All.roundSphere f δ) ≃ₜ
+          ↑(frontier (Arnold1987.Iter.doubleTube h d f ρ δ)))) :
+    Arnold1987.Iter.DoubleGeometry h d f ρ δ
+Arnold1996.Euclidean.sampled_reversible (t : ℝ) :
+  (∃ H, ∀ (p : Arnold1996.Euclidean.R3), H (Arnold1996.Euclidean.flow t p) = Arnold1996.Euclidean.flow (-t) (H p)) ↔
+    ∃ r, ↑r = t ∧ Odd r.den
+Arnold1996.oddGroup_dense : Dense ↑Arnold1996.oddGroup
+Arnold1996.oddGroup_proper : 1 / 2 ∉ Arnold1996.oddGroup
+Arnold1996.no_fixed_small_reverser (H : ℝ × ℂ → ℝ × ℂ) (hc : Continuous H) (hi : Function.Injective H) :
+  ¬∀ (ε : ℝ), 0 < ε → ∃ t, 0 < t ∧ t < ε ∧ ∀ (p : ℝ × ℂ), H (Arnold1996.phi t p) = Arnold1996.phi (-t) (H p)
+def Arnold1996.lam : ℝ → ℂ :=
+fun x => -↑(Real.cos (Real.pi * x)) + ↑(2 * Real.pi * x) * Complex.I
+def Arnold1996.phi : ℝ → ℝ × ℂ → ℝ × ℂ :=
+fun t p => (p.1, Complex.exp (↑t * Arnold1996.lam p.1) * p.2)
+def Arnold1996.HasReverser : ℝ → Prop :=
+fun t =>
+  ∃ R,
+    (∀ (p : ℝ × ℂ), AnalyticAt ℝ R p) ∧
+      ContDiff ℝ (↑⊤) R ∧ Function.Involutive R ∧ ∀ (p : ℝ × ℂ), R (Arnold1996.phi t p) = Arnold1996.phi (-t) (R p)
+def Arnold1996.Euclidean.AnalyticReverse : ℝ → Prop :=
+fun t =>
+  ∃ R,
+    (∀ (p : Arnold1996.Euclidean.R3), AnalyticAt ℝ R p) ∧
+      ContDiff ℝ (↑⊤) R ∧
+        Function.Involutive R ∧
+          ∀ (p : Arnold1996.Euclidean.R3), R (Arnold1996.Euclidean.flow t p) = Arnold1996.Euclidean.flow (-t) (R p)
+ArnoldHyper.smooth_join_cartesian {D : ℝ} {hD : 1 < D} (f g : ArnoldHyper.Plane D hD) (i : ℝ)
+  (hf : ArnoldHyper.CartesianIndex f.fn i) (hg : ArnoldHyper.CartesianIndex g.fn i) :
+  ∃ H,
+    H 0 = f.fn ∧
+      H 1 = g.fn ∧
+        (∀ (t : ℝ), ArnoldHyper.CartesianHyper D (H t)) ∧
+          ∀ (t : ℝ) (z : ℂ), z ≠ 0 → ContDiffAt ℝ (↑⊤) (fun w => H w.1 w.2) (t, z)
+structure ArnoldHyper.Hyper (D : ℝ) (F : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  ArnoldHyper.Hyper.sm : ContDiff ℝ (↑⊤) F
+  ArnoldHyper.Hyper.per : Function.Periodic F (2 * Real.pi)
+  ArnoldHyper.Hyper.neg : ∀ (x : ℝ), ArnoldHyper.det D F x < 0
+constructor:
+  ArnoldHyper.Hyper.mk {D : ℝ} {F : ℝ → ℝ} (sm : ContDiff ℝ (↑⊤) F) (per : Function.Periodic F (2 * Real.pi))
+    (neg : ∀ (x : ℝ), ArnoldHyper.det D F x < 0) : ArnoldHyper.Hyper D F
+structure ArnoldHyper.CartesianHyper (D : ℝ) (g : ℂ → ℝ) : Prop
+number of parameters: 2
+fields:
+  ArnoldHyper.CartesianHyper.origin : g 0 = 0
+  ArnoldHyper.CartesianHyper.homogeneous : ∀ (a : ℝ), 0 < a → ∀ (z : ℂ), g (a • z) = a ^ D * g z
+  ArnoldHyper.CartesianHyper.smooth : ∀ (z : ℂ), z ≠ 0 → ContDiffAt ℝ (↑⊤) g z
+  ArnoldHyper.CartesianHyper.negative : ∀ (z : ℂ), z ≠ 0 → ArnoldHyper.hessianDet g z < 0
+constructor:
+  ArnoldHyper.CartesianHyper.mk {D : ℝ} {g : ℂ → ℝ} (origin : g 0 = 0)
+    (homogeneous : ∀ (a : ℝ), 0 < a → ∀ (z : ℂ), g (a • z) = a ^ D * g z)
+    (smooth : ∀ (z : ℂ), z ≠ 0 → ContDiffAt ℝ (↑⊤) g z) (negative : ∀ (z : ℂ), z ≠ 0 → ArnoldHyper.hessianDet g z < 0) :
+    ArnoldHyper.CartesianHyper D g
+def ArnoldHyper.CartesianIndex : (ℂ → ℝ) → ℝ → Prop :=
+fun g i =>
+  ∃ θ,
+    Continuous θ ∧
+      (∀ (x : ℝ),
+          ((fderiv ℝ (fderiv ℝ g) (Complex.exp (↑x * Complex.I))) (Complex.exp (↑(θ x) * Complex.I)))
+              (Complex.exp (↑(θ x) * Complex.I)) =
+            0) ∧
+        ∀ (x : ℝ), θ (x + 2 * Real.pi) = θ x + i * (2 * Real.pi)
+ArnoldGerms.Jets.example_mod_X9 :
+  ArnoldGerms.word ArnoldGerms.Jets.t0 = [false, true] ∧
+    ArnoldGerms.word ArnoldGerms.Jets.t1 = [true, false, true, false, false, true] ∧
+      List.length (ArnoldGerms.word ArnoldGerms.Jets.t1) = 6 ∧
+        List.length (ArnoldGerms.word ArnoldGerms.Jets.t2) = 54 ∧
+          (ArnoldGerms.Same 2 (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t0))
+                PowerSeries.X ∧
+              (PowerSeries.coeff 2)
+                  (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t0) - PowerSeries.X) =
+                1) ∧
+            (ArnoldGerms.Same 4 (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t1))
+                  PowerSeries.X ∧
+                (PowerSeries.coeff 4)
+                    (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t1) - PowerSeries.X) =
+                  3 / 4) ∧
+              ArnoldGerms.Same 8 (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t2))
+                  PowerSeries.X ∧
+                (PowerSeries.coeff 8)
+                    (ArnoldGerms.run ArnoldGerms.Jets.h (ArnoldGerms.word ArnoldGerms.Jets.t2) - PowerSeries.X) =
+                  945 / 1024
+ArnoldGerms.Higher.higher_1992_5 (n : ℕ) (A : ℕ → ℝ) (hA : ∀ (i : ℕ), 0 ≤ A i) :
+  ∃ L,
+    (∀ (a : Bool),
+        AnalyticAt ℂ (ArnoldGerms.Higher.letters n L a) 0 ∧
+          ArnoldGerms.Higher.letters n L a 0 = 0 ∧ ArnoldGerms.Higher.Invertible (ArnoldGerms.Higher.letters n L a)) ∧
+      (∀ (w : ArnoldGerms.Word),
+          w ≠ [] →
+            AnalyticAt ℂ (ArnoldGerms.Higher.runSpace (ArnoldGerms.Higher.letters n L) w) 0 ∧
+              ArnoldGerms.Higher.runSpace (ArnoldGerms.Higher.letters n L) w 0 = 0 ∧
+                Module.Finite ℂ (ArnoldGerms.Higher.QuotientAtZero n L w)) ∧
+        ∃ N,
+          StrictMono N ∧
+            (∀ (j : ℕ), 0 < N j) ∧
+              Filter.Tendsto (fun j => ↑(ArnoldGerms.Higher.maximum n L (N j)) / (1 + A (N j))) Filter.atTop
+                Filter.atTop
+def ArnoldGerms.LocalInverse : ArnoldGerms.Fn → Prop :=
+fun f => ∃ g, AnalyticAt ℂ g 0 ∧ (∀ᶠ (z : ℂ) in nhds 0, g (f z) = z) ∧ ∀ᶠ (z : ℂ) in nhds 0, f (g z) = z
+def ArnoldGerms.maxAnalytic : (Bool → ArnoldGerms.Fn) → ℕ → ℕ :=
+fun L n => ⋯.toFinset.sup fun w => analyticOrderNatAt (ArnoldGerms.wordFun L w - id) 0
+@[reducible] def ArnoldGerms.Higher.AnalyticQuotient : ℕ → (Bool → ArnoldGerms.Fn) → ArnoldGerms.Word → Type :=
+fun n L w => ArnoldGerms.Higher.HolQuotient (ArnoldGerms.Higher.runSpace (ArnoldGerms.Higher.letters n L) w - id)
+def ArnoldGerms.Disk.SliceInverse : {E : Type} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E → E) → E → Submodule ℂ E → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℂ E] F x W => ∃ e, 0 ∈ e.source ∧ ∀ v ∈ e.source, F (x + ↑v) = F x + ↑(↑e v)

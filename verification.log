@@ -1,0 +1,509 @@
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+No files to download
+Decompressing 2934 file(s)
+Unpacked in 82 ms
+Completed successfully!
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Rebuilding 183 modules from source, then auditing the combined import.
+[1/184] DiskIteration passed
+[2/184] BracketBase passed
+[3/184] FlowBase passed
+[4/184] DiskSeries passed
+[5/184] DiskSlice passed
+[6/184] GermsCore passed
+[7/184] GermsAverage passed
+[8/184] DiskBase passed
+[9/184] Arnold1987 passed
+[10/184] TimesOdd passed
+[11/184] TimesLift passed
+[12/184] Hyperbolic passed
+[13/184] TubeRealIdentity passed
+[14/184] DiskBounds passed
+[15/184] Radial passed
+[16/184] DiskDifference passed
+[17/184] Rotate passed
+[18/184] TubeIrreducible passed
+[19/184] FlowPeriods passed
+[20/184] GermsWeights passed
+[21/184] BracketSeries passed
+[22/184] TimesAxis passed
+[23/184] FlowSmooth passed
+[24/184] TubeBase passed
+[25/184] DiskCoeff passed
+[26/184] HyperbolicExistence passed
+[27/184] HyperbolicSpace passed
+[28/184] GermsWords passed
+[29/184] DiskV passed
+[30/184] Hessian passed
+[31/184] Brackets passed
+[32/184] Flow passed
+[33/184] FlowLeastPeriod passed
+[34/184] TimesAngle passed
+[35/184] TubeCap passed
+[36/184] TubeSlice passed
+[37/184] HyperFamily passed
+[38/184] TubeGeometry passed
+[39/184] HyperbolicMean passed
+[40/184] LowDegreeSigns passed
+[41/184] HyperbolicIndex passed
+[42/184] GermsStep passed
+[43/184] GermsJets passed
+[44/184] FlowDensity passed
+[45/184] DiskTaylor passed
+[46/184] TubeDegree passed
+[47/184] FlowDifferential passed
+[48/184] Times passed
+[49/184] GeneralTubeBase passed
+[50/184] HyperDeform passed
+[51/184] DiskComp passed
+[52/184] Germs passed
+[53/184] HyperbolicClass passed
+[54/184] TubeVolume passed
+[55/184] LowDegree passed
+[56/184] GeneralTubePoly passed
+[57/184] FlowEuclidean passed
+[58/184] GeneralTubeRadial passed
+[59/184] GeneralTubeSlice passed
+[60/184] GeneralTubeReflect passed
+[61/184] GermsNorm passed
+[62/184] HyperbolicCircle passed
+[63/184] TransverseMoments passed
+[64/184] HyperbolicRoots passed
+[65/184] DiskPsi passed
+[66/184] TubeSides passed
+[67/184] LowDegreeJets passed
+[68/184] TubeDiskSquare passed
+[69/184] LowDegreeExamples passed
+[70/184] GeneralTubeAll passed
+[71/184] LowDivision passed
+[72/184] GermsBound passed
+[73/184] GeneralTubeRaw passed
+[74/184] HyperbolicTarget passed
+[75/184] GeneralTubeCap passed
+[76/184] GeneralTubeMoments passed
+[77/184] LowProduct passed
+[78/184] HyperbolicExponential passed
+[79/184] DiskPreserve passed
+[80/184] GeneralTubeLatitude passed
+[81/184] DiskEstimate passed
+[82/184] LowDegreeContract passed
+[83/184] HyperbolicPlane passed
+[84/184] TubeOrthogonal passed
+[85/184] GermsInverse passed
+[86/184] LowInterpolate passed
+[87/184] TubeUniversal passed
+[88/184] HyperRetract passed
+[89/184] LowProductJoin passed
+[90/184] LowStraight passed
+[91/184] GeneralTubeNonzero passed
+[92/184] GeneralTubeVolume passed
+[93/184] GeneralTubeWeights passed
+[94/184] DiskInverse passed
+[95/184] GermsControl passed
+[96/184] LowSort passed
+[97/184] TubeSmallDefs passed
+[98/184] TubeContinuation passed
+[99/184] TubeVolumeChecks passed
+[100/184] TubeUniversalDegree passed
+[101/184] LowTwo passed
+[102/184] HyperMeanAlign passed
+[103/184] HyperbolicFinal passed
+[104/184] GeneralTubeResult passed
+[105/184] GermsSolve passed
+[106/184] GeneralTubeLayer passed
+[107/184] GermsTaylor passed
+[108/184] LowLabel passed
+[109/184] TubeSeparate passed
+[110/184] LowClass passed
+[111/184] HyperMeanFamily passed
+[112/184] GermsComposition passed
+[113/184] LowLocal passed
+[114/184] LowSigned passed
+[115/184] LowFirst passed
+[116/184] GeneralTubeAllVolume passed
+[117/184] LowJetProduct passed
+[118/184] GermsAnalytic passed
+[119/184] LowIndex passed
+[120/184] LowProfile passed
+[121/184] LowShift passed
+[122/184] HyperMeanRetract passed
+[123/184] LowProfileShift passed
+[124/184] IterBase passed
+[125/184] LowFamilies passed
+[126/184] TubeFamily passed
+[127/184] GeneralTubeStrict passed
+[128/184] LowGrid passed
+[129/184] GeneralTubeGeometry passed
+[130/184] GermsHigher passed
+[131/184] GermsFlow passed
+[132/184] HyperMeanLifts passed
+[133/184] IterDefs passed
+[134/184] IterAlgebraic passed
+[135/184] TubeBranch passed
+[136/184] IterRadial passed
+[137/184] LowRatio passed
+[138/184] TubeBoundaryBridge passed
+[139/184] TubeSupport passed
+[140/184] GermsHadamardCore passed
+[141/184] GermsOrdinary passed
+[142/184] TubeAnswer passed
+[143/184] IterDouble passed
+[144/184] IterAlign passed
+[145/184] DiskPerturb passed
+[146/184] IterCompact passed
+[147/184] IterBallSlice passed
+[148/184] IterStep passed
+[149/184] IterWeights passed
+[150/184] IterVolume passed
+[151/184] TubeIdentities passed
+[152/184] LowDeform passed
+[153/184] GermsHadamard passed
+[154/184] TubePatchDomains passed
+[155/184] GermsExact passed
+[156/184] IterRotate passed
+[157/184] DiskCancel passed
+[158/184] IterCross passed
+[159/184] IterReorder passed
+[160/184] TubeSharp passed
+[161/184] IterBallAxis passed
+[162/184] IterPieces passed
+[163/184] IterDoubleShape passed
+[164/184] TubeSmall passed
+[165/184] TubeUpper passed
+[166/184] TubePatches passed
+[167/184] LowRetract passed
+[168/184] DiskLeading passed
+[169/184] IterPiece passed
+[170/184] GermsDisk passed
+[171/184] IterBall passed
+[172/184] TubeSmallContinuation passed
+[173/184] TubeSmallGerm passed
+[174/184] HyperbolicAll passed
+[175/184] TubeUpperBridge passed
+[176/184] GermsApprox passed
+[177/184] TubeSmallFinal passed
+[178/184] TubeRelations passed
+[179/184] HyperbolicLines passed
+[180/184] TubeMinimum passed
+[181/184] IterLift passed
+[182/184] GermsFinal passed
+[183/184] GermsLocal passed
+[184/184] ArnoldAll passed
+'Arnold1987.clipped_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.cap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.normalized_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.cap_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.reduced_is_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldBracket.sparse_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldBracket.analytic_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.alg_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.norm_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.iteration_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.perturbation_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.solve_cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.coeff_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.coeff_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.comp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.comp_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.comp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.conjugate_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.psi_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.psi_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.SliceInverse.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.inverse_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.iteration_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.V_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.perturbation_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.perturbation_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.perturbation_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.solve_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.psi_preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.psi_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.psi_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.Series.apply_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.uniform_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.V_iteration_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.norm_eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.V_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.mem_V_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.arnold_1996_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.oddGroup_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.oddGroup_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.no_fixed_small_reverser' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.no_field_reversing_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.reverses_field_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.Euclidean.sampled_reversible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.Euclidean.arnold_1996_21_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.least_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.periodic_exactly_half_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.analytic_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.reversible_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.reversible_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.volume_reductionAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.upper_reductionAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.weight_capD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.All.tube_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.All.tube_not_quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.All.tubeBoundaryHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.All.quartic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.fiber_to_weightAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.polySlice_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.cap_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.cap_e_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.cert_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.radialAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.integral_reflectD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.tube_all_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.cut_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.cut_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.volume_reductionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.upper_reductionD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.latitudeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.wtAll_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.formal_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.attained_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.analytic_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.Stages.disk_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.rotation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Controlled.limit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.comp_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.lift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.lift_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.lift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Controlled.exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Controlled.exact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.Stages.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.Stages.disk_limit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Flow.analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Flow.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Flow.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Flow.leading_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Flow.time_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.hadamard_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.fixed_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.higher_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.inverse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Jets.calc1' does not depend on any axioms
+'ArnoldGerms.Jets.calc2' does not depend on any axioms
+'ArnoldGerms.Jets.example_mod_X9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.analyticQuotEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.analytic_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.analytic_higher_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.J_comp_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Ordinary.next_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Ordinary.flow_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.formal_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.formal_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Controlled.exact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.tay_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.tay_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.weight_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.grow_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.run_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.cartesian_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.cartesian_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.hessian_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.directional_Hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.hessian_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.hessian_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.cartesianEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.offset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.coord_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.offset_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.aligned_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.target_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.deform_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.MeanAlign.family_deform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.retracts_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.retracts_onto_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.turn_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.join_of_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.circle_of_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.Phase.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.all_windings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.existence_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.existence_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.exponential_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ExpModel.phase_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.existence_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.cartesian_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.components_iff_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.both_null_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ExpModel.mean_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ExpModel.mean_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ExpModel.mean_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ExpModel.choose_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.arnold_2002_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.smooth_join_cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.realize_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.component_iff_root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.count_roots_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.count_roots_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.mem_iff_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.target_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.Built.algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.align_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.ball_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.good_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.good_ball_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.BallSlice.built_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.lift_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.moment_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.built_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.doubleBoundaryHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_not_quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.good_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.piece_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.piece_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.pieces_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.radial_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.rotate_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.rotate_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.Good.algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.Weight.axis_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.low_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.continuous_deformations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.components_between_zero_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.zero_free_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.low_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.sign_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.sign_contractible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.negative_degrees_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.Hyper.low_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.Hyper.turn_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.smooth_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.fixedBlend_hyper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.fixedBlend_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.regular_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.arnold_2001_3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.classified_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.realize_low_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.distinct_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.join_fixed_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.signed_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.local_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.sorted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.profile_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.signed_hyper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.signed_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.signed_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.signed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.ratio_signed_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.negative_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.component_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.RootLabel.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.sorted_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.straight_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.straight_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.straight_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.circle_by_two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.disk_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.disk_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.measurePreserving_reflect12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.reflect12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.rotate2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.rotate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.reversible_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.tmoment_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Higher.tmoment_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.arnold_1987_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.actual_degree14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.actual_degree12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Boundary.irreducible_boundary5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Boundary.irreducible_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.weight_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.TubeDegree.degree12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.TubeDegree.degree14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.TubeDegree.lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.TubeDegree.lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.disk_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.disk_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.algebraic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.tube_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.tube_not_quadric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.tubeBoundaryHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.quartic_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Boundary.quartic_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.sharp_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.volume_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.signed_chambers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.complex_zero_of_real_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.Caps.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.rows_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.crossing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.actual_lower12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.actual_lower14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.sharp12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.sharp14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.both_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.fiber_to_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.small_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.small_cap_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.small_cap_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.complex_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.upper_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.upper_inside_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.upper_all_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.volume_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.tube_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.orthogonal_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.total_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Orthogonal.central_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 2697 distinct theorem declarations (including generated helpers) in 183 project modules.
+Transitive axiom dependencies [propext, Classical.choice, Quot.sound]
+'Arnold1996.Euclidean.arnold_1996_21_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1996.reversible_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.arnold_2002_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.arnold_2001_3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.full_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.formal_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.analytic_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Higher.analytic_higher_1992_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Disk.inverse_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldBracket.analytic_brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.arnold_1987_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.algebraic_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.sharp_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.good_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.AllDims.small_cap_continuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arnold1987.Iter.double_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldGerms.Approx.Stages.disk_limit_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.retracts_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArnoldHyper.both_null_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked the statement listing against Statements.txt
+Beginning second kernel check
+Loaded 183 source modules. Deduplicated 18 shared declarations.
+Excluded 14 compiler-generated unsafe or partial declarations.
+Matching declaration already present in dependencies Submodule.Quotient.module'.congr_simp
+Replaying 3511 distinct safe declarations in a fresh environment.
+Kernel replay passed. Audited 2697 theorem declarations, including generated helpers.
+Transitive axioms #[propext, Classical.choice, Quot.sound]
+PASS   compilation, aggregate import, kernel replay and axiom checks

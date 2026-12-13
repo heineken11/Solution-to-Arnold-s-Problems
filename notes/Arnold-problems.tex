@@ -1,0 +1,359 @@
+% Standalone source. Compile with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=23pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,booktabs,tabularx,fancyhdr,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Four entries from Arnold's seminar},pdfsubject={Problems 1996-21, 2002-3, 2001-3(a) and 1992-5},pdfauthor={Research notes}}
+\definecolor{ink}{HTML}{172838}
+\definecolor{accent}{HTML}{006964}
+\definecolor{slate}{HTML}{455766}
+\definecolor{warm}{HTML}{944528}
+\definecolor{hair}{HTML}{ACBFBE}
+\color{ink}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wind}{\operatorname{wind}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\me}[1]{\left\langle #1\right\rangle}
+\newcommand{\noteid}{1996-21}
+\newcommand{\done}{\hfill\textcolor{accent}{$\square$}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\sffamily\bfseries\color{accent}\large #1}\par\nobreak\vspace{-1pt}}
+\newcommand{\lead}[1]{\textbf{\color{accent}#1}\enspace}
+\newcommand{\heading}[2]{\pdfbookmark[1]{#1}{#2}{\raggedright\fontsize{21}{25}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\source}[1]{\par\addvspace{8pt}\vfill\noindent{\color{hair}\rule{\linewidth}{.6pt}}\par\nobreak{\small\color{slate}#1\par}}
+\newcommand{\book}{\href{https://doi.org/10.1007/b138219}{\emph{Arnold's Problems}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,\,\texttt{#1}}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{accent}ARNOLD'S PROBLEMS\quad\textcolor{slate}{/}\quad\noteid}
+\fancyhead[R]{\sffamily\small\color{slate}Research notes\quad 13 December 2026}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .65pt\hfill}}
+\fancyfoot[L]{\sffamily\small\color{slate}Proposed solutions\quad /\quad Priority unverified}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\emergencystretch}{1.25em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\heading{An irreversible flow with reversible time maps}{flow}
+
+M.\,B. Sevryuk asks whether a smooth vector field on Euclidean space can be irreversible even though its time-one map is reversible. He also asks whether such a field can have reversible time maps at arbitrarily small positive times.
+
+\lead{Theorem 1.} Both answers are yes. One complete real-analytic vector field on $\R^3$ works for both questions. Its flow admits no time-reversing homeomorphism.
+
+A reverser of a map $f$ conjugates $f$ to $f^{-1}$. A reverser of a flow $\Phi$ must satisfy $H\Phi_t=\Phi_{-t}H$ for all $t$ with the same $H$. All the reversers constructed below are smooth involutions. The nonexistence proof allows any homeomorphism.
+
+\sub{The construction}
+On $\R\times\C$, set
+\[
+ \lambda(x)=-\cos(\pi x)+2\pi i x,\qquad
+ \dot x=0,\qquad \dot z=\lambda(x)z .
+\]
+The flow $\Phi_t(x,z)=(x,e^{t\lambda(x)}z)$ exists for every real $t$. For each positive odd integer $q$, let $R_q(x,z)=(q-x,z)$. Direct substitution gives
+\[
+ \lambda(q-x)=-\lambda(x)+2\pi i q,\qquad
+ R_q\Phi_t R_q(x,z)=(x,e^{-t\lambda(x)}e^{2\pi i qt}z).
+\]
+Thus $R_q\Phi_t R_q=\Phi_{-t}$ whenever $qt\in\Z$. Taking $t=1/q$ gives $1,1/3,1/5,\ldots$. Over each interval of length $1/q$, the extra rotation makes exactly one full turn.
+
+\sub{Why the entire flow cannot be reversed}
+The equilibrium set is the axis $E=\R\times\{0\}$, since $\lambda$ never vanishes. A point off $E$ is periodic precisely when $x\in\Z+1/2$. Its least positive period is $1/|x|$. The largest such period, $2$, occurs only on the two punctured planes $x=\pm1/2$.
+
+\begin{center}
+\begin{tikzpicture}[x=4.35cm,y=1cm]
+ \fill[accent!11] (-.5,0) rectangle (.5,.51);
+ \fill[warm!9] (-1.5,0) rectangle (-.5,.51);
+ \fill[warm!9] (.5,0) rectangle (1.5,.51);
+ \foreach \x/\txt/\col in {-1/expansion/warm,0/contraction/accent,1/expansion/warm}{
+   \node[font=\sffamily\small\bfseries,\col] at (\x,.26) {\txt};
+ }
+ \draw[slate,->] (-1.59,0)--(1.63,0) node[right] {$x$};
+ \foreach \x/\v in {-1.5/{-3/2},-.5/{-1/2},.5/{1/2},1.5/{3/2}}{
+    \draw[ink,semithick] (\x,-.06)--(\x,.55);
+    \node[below] at (\x,-.05) {$\v$};
+ }
+ \foreach \x in {-.5,.5}{\fill[ink] (\x,0) circle (1.65pt);}
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+A flow reverser preserves least periods. It therefore preserves the closure of the locus of least period $2$ and its intersection with $E$, the pair $(\pm1/2,0)$. Its restriction to the axis must carry the open segment between these points onto itself.
+
+For every $|x|<1/2$, the orbit of $(x,1)$ tends to $(x,0)$ in forward time. No nonstationary orbit tends to any point of that segment in backward time, since $x$ is constant and $|z|$ then grows without bound. A reverser would interchange these two behaviors. This contradiction proves the theorem.\done
+
+\sub{A second proof for smooth involutions}
+At $(0,0)$ the linearization of the field has spectrum $0,-1,-1$. Differentiating $H\Phi_t=\Phi_{-t}H$ in $t$ gives $DH\cdot X=-X\circ H$ for the vector field $X$. Linearizing at the equilibrium shows that a smooth involution must send it to an equilibrium with spectrum $0,1,1$ if it reverses the flow. Yet at $(x,0)$ the transverse eigenvalues are $-\cos(\pi x)\pm 2\pi i x$, which are real only at $x=0$.
+
+\source{V.\,I. Arnold (ed.), \book, Springer and PHASIS, 2004, p.~117. In his comment on p.~588, Sevryuk gives a disconnected example for time one and reports knowing no example on any phase space for the second question.}
+
+\newpage
+\heading{Which observation times work?}{times}
+
+\lead{Theorem 2.} For the flow in Theorem 1 and $t>0$, the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+\item A homeomorphism conjugates $\Phi_t$ to its inverse.
+\item A real-analytic involution conjugates $\Phi_t$ to its inverse.
+\item The number $t$ is rational and its reduced denominator is odd.
+\end{enumerate}
+The reflections $R_q$ prove the sufficiency of the arithmetic condition. We prove necessity without any differentiability assumption.
+
+\sub{A reverser must exchange contraction and expansion}
+Write $f=\Phi_t$ and assume $Hf=f^{-1}H$. For an integer $j$, let $I_j=(j-1/2,j+1/2)$. The points that occur as forward or backward limits of orbits of nonfixed points of $f$ form precisely
+\[
+ \bigcup_{j\in\Z} I_j\times\{0\}.
+\]
+Indeed, off the axis, radii shrink forward over even $j$ and backward over odd $j$. At a half-integer the radius is constant and the orbit is a rotation. Such an orbit cannot converge unless it is fixed, because successive distances are constant.
+
+Taking the closure shows $H(E)=E$. Write $H(x,0)=(h(x),0)$. The homeomorphism $h$ permutes the intervals $I_j$ and exchanges their two types. In particular $h(I_0)=I_q$ for some odd integer $q$, positive or negative. Hence
+\[
+ h(-1/2)+h(1/2)=2q.
+\]
+For $x$ in any of these intervals, convergence to $(x,0)$ in one time direction implies that the first coordinate of $H(x,z)$ is $h(x)$ for every $z$, since $f$ preserves that coordinate. Continuity extends the assertion to all $x$.
+
+\sub{Counting full turns on two boundary planes}
+Write $z=r e^{2\pi i\theta}$ with $r>0$ and $\theta\in\R$. The angular coordinate of $H(x,z)$ has a continuous real lift $A(x,r,\theta)$ in turns, since the parameter domain is simply connected and $H$ preserves the complement of $E$. The difference $A(x,r,\theta+1)-A(x,r,\theta)$ is a single integer $b$ by continuity. Thus $A-b\theta$ is bounded in $\theta$ for fixed $x,r$.
+
+In the same coordinates $Hf=f^{-1}H$ gives
+\[
+ A\bigl(x,r e^{-t\cos(\pi x)},\theta+tx\bigr)
+   =A(x,r,\theta)-t h(x)+k .
+\]
+The integer $k$ is constant on the connected parameter domain. At $x=\pm1/2$ the radius is unchanged. Iterating $N$ times and dividing the angular displacement by $N$ gives, as $N\to\infty$,
+\[
+ btx=-t h(x)+k \qquad (x=\pm1/2).
+\]
+Adding the two equalities yields $k=tq$. Since $q$ is odd, this proves necessity.\done
+
+\source{The reversible times form a dense proper subgroup of $\R$ when zero and negative times are included. The reverser must be allowed to vary. If one homeomorphism reversed time maps at a sequence of positive times tending to zero, it would reverse their integer multiples and then, by continuity, the entire flow.}
+
+\newpage
+\renewcommand{\noteid}{2002-3\quad /\quad 2001-3(a)}
+\heading{Components of smooth hyperbolic functions}{hyperbolic}
+
+For $D\in\R$ let $\mathcal H_D$ consist of smooth real functions $F$ on the circle such that $f(r,\varphi)=r^D F(\varphi)$ has indefinite Hessian everywhere on the punctured plane. Give this space the $C^\infty$ topology. Arnold asks whether the rotation index of the two null lines of the Hessian determines the connected component.
+
+\lead{Theorem 3.} For $D>1$ the answer is yes. There is one component for each number $2m$ of zeros, $m=2,3,\ldots$. Its cross index is $1-m/2$, and the component deformation retracts onto a circle. For all real degrees the classification is as follows.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Degree} & \textbf{Component labels} & \textbf{Cross index} & \textbf{Homotopy type} \\
+\midrule
+$D>1$ & $2m$ zeros, $m\ge 2$ & $1-m/2$ & circle \\
+$D=0,1$ & empty space & --- & --- \\
+$0<D<1$ & positive or negative & $1$ & point, each sign \\
+$D<0$ & positive or negative & $1$ & point, each sign \\
+& $2m$ zeros, $m\ge 1$ & $1+m/2$ & circle \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The positive and negative functions, when present, form distinct components with the same index. The extension to real $D$ follows the formulation of Problem 2001-3(a).
+
+\sub{The determinant and the winding number}
+In the orthonormal polar frame the Hessian is $r^{D-2}H$, where
+\[
+ H=\begin{pmatrix}a&b\\b&c\end{pmatrix}
+  =\begin{pmatrix}D(D-1)F&(D-1)F'\\ (D-1)F'&F''+DF\end{pmatrix}.
+\]
+At $D=1$ the first row vanishes. At $D=0$ the determinant vanishes at every extremum. Otherwise $\det H<0$ forces each zero of $F$ to be simple. There are finitely many, say $2m$, and their number is locally constant by compactness and transversality.
+
+Write $Z=F'+iDF=R e^{i\alpha}$, with $R>0$ and a real argument on the universal cover. Differentiating gives
+\[
+ \alpha'=\frac{D((F')^2-FF'')}{R^2},\qquad
+ \det H=(D-1)R^2(1-\alpha').                                      \tag{1}
+\]
+At an upward zero of $F$, $Z$ crosses the positive real ray with $\alpha'=D$. There are $m$ such crossings and no others. Thus $\wind Z=\sgn(D)m$. By (1), $\alpha'>1$ if $D>1$, so $m\ge2$. If $0<D<1$ then $\alpha'<1$ forces $m=0$.
+
+\sub{Recovering the cross index}
+The traceless part has complex coordinate $W=a-c+2ib$ in the polar frame and $e^{2i\varphi}W$ in the fixed frame. The straight segment from $W$ to $a+ib=(D-1)i\overline Z$ avoids zero. Indeed, for $b\ne0$ the imaginary parts have the same strict sign, and for $b=0$ one has $ac<0$. The two null directions have angles
+\[
+ \tfrac12\arg(e^{2i\varphi}W)\ \pm\ \tfrac12\arccos\bigl(-\tr H/|W|\bigr)\pmod{\pi}.
+\]
+The offsets are periodic since $|W|>|\tr H|$. In full turns, their common index is therefore $(2-\wind Z)/2$, as claimed.
+
+\newpage
+\heading{Interpolating in the phase variable}{inversephase}
+\sub{A convex set of coordinates}
+Suppose $D>1$. Equation (1) makes $\alpha$ a smooth increasing bijection of $\R$ with $\alpha(\varphi+2\pi)=\alpha(\varphi)+2\pi m$. Let $u$ be its inverse and put $\ell(s)=\log R(u(s))$. Then $u(s)-s/m$ and $\ell(s)$ have period $2\pi m$. The two identities
+\[
+ F(u(s))=D^{-1}e^{\ell(s)}\sin s,\qquad F'(u(s))=e^{\ell(s)}\cos s
+\]
+yield, by differentiating the first,
+\[
+ 0<u'<1,\qquad \sin s\,\ell'(s)=(D u'(s)-1)\cos s.               \tag{2}
+\]
+Conversely, take any such smooth pair with the stated periodicity. The first identity defines a smooth $2\pi$-periodic $F$ because $u$ is a diffeomorphism. Equation (2) gives the second identity everywhere, including at the zeros of $\sin s$. Thus the reconstructed phase is $u^{-1}$ and has derivative greater than one. Equation (1) proves hyperbolicity.
+
+\lead{The key point.} For fixed $m$ the periodicity and differential equality are affine, and the derivative bounds are convex. Interpolate two pairs $(u,\ell)$ linearly. Reconstruction gives a path between the original functions in $\mathcal H_D$. This proves that the index is complete.
+
+\sub{Existence for every allowed index}
+For $m\ge2$ choose $c\in\R$ so the smooth $\pi$-periodic function
+\[
+ w(s)=\frac{1}{1+(D-1)\exp(c\sin^2 s)}
+\]
+has mean $1/m$. Its mean is continuous, strictly decreasing in $c$, and tends to $1$ and $0$ at the two ends of the real line by dominated convergence. Let $p$ be the mean-zero $\pi$-periodic primitive of $w-1/m$, and $L$ the mean-zero $\pi$-periodic primitive of
+\[
+ (Dw-1)\cot s.
+\]
+The latter integrand extends smoothly since $Dw-1=O(\sin^2 s)$ with a smooth factor, and its integral over $[0,\pi]$ vanishes by reflection about $\pi/2$. Consequently $u_*(s)=s/m+p(s)$ and $\ell_*=L$ satisfy (2).
+
+\sub{A circle in each component}
+For a pair $(u,\ell)$ set $a_0=\me{u(s)-s/m}$, with mean over $2\pi m$. Interpolate linearly to $(u_*+a_0,L)$. A different lift of the phase replaces the pair by $(u(s-2\pi k),\ell(s-2\pi k))$ and changes $a_0$ by $-2\pi k/m$. The target transforms in exactly the same way, since $p,L$ are $\pi$-periodic. The whole path is therefore independent of the lift after reconstruction.
+
+Local phase lifts vary continuously in $C^\infty$, as do composition and inversion here, since the derivatives of the increasing maps are bounded away from zero locally on a period. The deformation fixes its target family. Two target pairs give the same function precisely when their constants differ by $2\pi k/m$, by uniqueness of the phase up to a lift. This identifies the target with the circle $\R/(2\pi/m)\Z$.\done
+
+\newpage
+\begingroup\setlength{\parskip}{3.5pt}\heading{What changes below degree one?}{smallD}
+For $D<1$ with $D\ne0$, set $q=|F|^{1/D}$ wherever $F\ne0$. Differentiation gives
+\[
+ \det H=(D-1)D^2F^2\,\frac{q''+q}{q}.
+\]
+Here hyperbolicity is equivalent to $q''+q>0$ away from the zeros. At a simple zero it holds automatically since $\det H=-(D-1)^2(F')^2$.
+
+\sub{Interpolation at fixed zeros}
+For two functions $F,G$ with the same simple zeros and matching signs, $G/F$ extends to a positive smooth function across the zeros by smooth division. Set
+\[
+ F_\tau=F\bigl[1-\tau+\tau(G/F)^{1/D}\bigr]^D,\qquad 0\le\tau\le1.
+\]
+The zeros remain simple. Between zeros $|F_\tau|^{1/D}$ interpolates linearly between $|F|^{1/D}$ and $|G|^{1/D}$, preserving the inequality. The same formula contracts each zero-free sign to its constant $+1$ or $-1$, settling $0<D<1$.
+
+\sub{Any even number of simple zeros occurs for negative degree}
+For $D<0$ and distinct zeros $x_0,\ldots,x_{2m-1}$ on the circle, choose real lifts. Take
+\[
+ G(\varphi)=\pm\prod_{j=0}^{2m-1}\sin\frac{\varphi-x_j}{2}.
+\]
+The even number of factors makes the product periodic. Choose its sign to match $F$. Off the zeros, $q_G=|G|^{1/D}$ satisfies
+\[
+ (\log q_G)''=-\frac{1}{4D}\sum_{j=0}^{2m-1}
+       \csc^2\frac{\varphi-x_j}{2}>0 .
+\]
+It follows that $q_G''>0$. Hence every such product is admissible and interpolation deforms every function with zeros to its signed product.
+
+\sub{Straightening the zero configuration}
+Order the lifted zeros increasingly with $x_0$ an upward crossing, and extend by $x_{j+2m}=x_j+2\pi$. Move each $x_j$ linearly to
+\[
+ y_j=\frac{j\pi}{m}+\frac{1}{2m}\sum_{i=0}^{2m-1}
+                    \left(x_i-\frac{i\pi}{m}\right).
+\]
+Every gap stays positive, including the last cyclic gap. Relabeling from another upward crossing shifts the indices by an even integer and produces the same signed path. The endpoint products form a circle, parametrized by $y_0$ modulo $2\pi/m$. The deformation fixes all equally spaced signed products.
+
+The construction is continuous even at moving zeros. Locally they vary continuously by simplicity, and division by $\varphi-x_j$ is continuous there by the formula
+$F(\varphi)/(\varphi-x_j)=\int_0^1 F'(x_j+v(\varphi-x_j))\,dv$.
+This completes the classification in Theorem 3.\done
+
+\source{\book, pp.~138--139 and 142. For phase and index results see V.\,I. Arnol'd, \emph{Russian Math. Surveys} 56 (2001), 1019--1083, \href{https://doi.org/10.1070/RM2001v056n06ABEH000452}{\S\S2--8 and p.~1068}. The \href{https://doi.org/10.1007/s13398-026-01897-3}{2026 paper by G\'omez-Guti\'errez and Ortiz-Rodr\'iguez} treats homogeneous polynomials, Problem 2002-4. The interpolation here takes place in the full smooth space.}
+\endgroup
+\newpage
+\renewcommand{\noteid}{1992-5}
+\heading{Arbitrarily high fixed-point multiplicities}{germs}
+For a holomorphic germ $g$ fixing $0\in\C$, write $\mu(g)=\operatorname{ord}_0(g(z)-z)$. A nonidentity germ has finite multiplicity. For two generators, let $M(n)$ be the largest multiplicity among the $2^n$ words of length $n$, written using the generators alone.
+
+\lead{Theorem 4.} Given any $A\colon\mathbb N\to[0,\infty)$, there are two locally invertible holomorphic germs such that every nonempty word has finite multiplicity and
+\[
+ \limsup_{n\to\infty}\frac{M(n)}{1+A(n)}=\infty .
+\]
+The essential step is to make a chosen word equal the identity temporarily. A small analytic perturbation then gives it very high finite multiplicity, while a longer word becomes the identity, ready for the next step.
+
+\sub{Cyclic shifts and exact cancellation}
+Use letters $L(z)=-2z$ and $B=h\circ L^{-1}$, with $h(z)=z+O(z^2)$ to be constructed. Write letters in order of application, so the word $W_0=LB$ evaluates to $h$. If a word $W$ starts with $L$ and evaluates to $G$, moving its first letter to the end yields a word $\rho W$ evaluating to
+\[
+ CG=L\circ G\circ L^{-1},\qquad (CG)(z)=-2G(-z/2).
+\]
+For a positive odd integer $d$, append $2^d$ copies of $\rho W$ to $W$. The result starts with $L$, has length $(1+2^d)|W|$, and evaluates to
+\[
+ \Psi_d(G)=(CG)^{\circ 2^d}\circ G .                              \tag{3}
+\]
+Let $P_{d,t}(z)=z(1-dtz^d)^{-1/d}$, using the branch equal to one for the factor at zero. This is the time-$t$ germ of $\dot z=z^{d+1}$. Its leading correction to $z$ is $t z^{d+1}$. Since $CP_{d,t}=P_{d,-t/2^d}$ for odd $d$, additivity of flow time gives
+\[
+ \Psi_d(P_{d,t})=\id.                                             \tag{4}
+\]
+
+\sub{How to keep every word nontrivial}
+A word is balanced if it contains equally many copies of $L$ and $B$. If the excess of $L$ over $B$ is $e\ne0$, its derivative is $(-2)^e\ne1$. Suppose $h$ changes by $c z^{r+1}+O(z^{r+2})$ with $r\ge1$. For a balanced word $W$, the change in its coefficient of $z^{r+1}$ equals
+\[
+ c\,Q_W((-2)^r),\qquad Q_W(X)=\sum_{i\,\colon a_i=B}X^{e_i},         \tag{5}
+\]
+where $a_i$ is the $i$th letter of $W$ and $e_i$ counts the excess of $L$ over $B$ through that letter. Indeed, for each occurrence of $B$ the linear factor reaching the perturbed $h$ is $(-2)^{e_i}$ because the $L^{-1}$ in that letter acts first. The remaining suffix has the reciprocal factor. Thus the contribution is
+\[
+ (-2)^{-e_i}\,c\,\bigl((-2)^{e_i}\bigr)^{r+1}=c(-2)^{r e_i}.
+\]
+At this order the contributions add, since using two perturbation terms changes only higher coefficients.
+
+If $W$ is nonempty and balanced and $2^r>|W|$, then $Q_W((-2)^r)\ne0$. After removing the lowest monomial factor, the integer polynomial has a positive constant term at most $|W|$. Any integer root must divide that term.
+
+\newpage
+\heading{Convergence and the induction}{germsproof}
+\sub{Local analytic inversion with lower coefficients fixed}
+Use the disk algebra $X$ of continuous functions on the closed unit disk, holomorphic inside, with the supremum norm. Let $V_r=\{v\in X:v(z)=O(z^{r+1})\}$, a closed subspace. We need the following local fact about (3).
+
+\lead{Lemma.} For each odd $d\ge1$, there is a neighborhood $U_d$ of $\id$ in $\id+V_1$ on which $\Psi_d$ is analytic. At every $G\in U_d$ and every integer $r>d$, it maps a neighborhood of $G$ in $G+V_r$ invertibly onto a neighborhood of $\Psi_d(G)$ in $\Psi_d(G)+V_r$.
+
+\lead{Proof.} Set $H_0=G$ and $H_{i+1}=-2G(-H_i/2)$. The final $H_{2^d}$ equals (3). For $\|H_i\|<3/2$ this operation is jointly holomorphic in $G,H_i$. In fact, writing $G(z)=\sum_n g_n z^n$, the series $-2\sum_n g_n(-H_i/2)^n$ converges locally uniformly in $X$ since $|g_n|\le\|G\|$ and $\|H_i/2\|<3/4$. At $G=\id$ all iterates equal $\id$. There are only finitely many, so all these bounds hold near $\id$.
+
+At $G=\id$, a variation $v$ gives $\delta H_{i+1}=\delta H_i+Cv$ and $\delta H_0=v$. Thus $D\Psi_d(\id)=I+2^d C$. For $v\in V_r$ the maximum modulus principle applied to $v(z)/z^{r+1}$ yields $\|Cv\|\le 2^{-r}\|v\|$.
+
+ Shrink $U_d$ until the derivative differs from its value at $\id$ by less than $1/4$ in operator norm on $V_1$. Composition of germs fixing zero preserves agreement of Taylor coefficients through degree $r$. Thus $\Psi_d(G+v)-\Psi_d(G)\in V_r$ for small $v\in V_r$, and the derivative preserves $V_r$. On this subspace
+\[
+ \|D\Psi_d(G)-I\|\le\|D\Psi_d(G)-D\Psi_d(\id)\|+2^{d-r}\le\tfrac34 .
+\] The Neumann series and the Banach inverse function theorem prove the lemma.\done
+
+\sub{Passing from one word to the next}
+Start with $h_0=\id$, $W_0=LB$, $d_0=0$. Denote by $G_i(h)$ the evaluation of $W_i$. Inductively suppose $G_j(h_j)=\id$, with $G_{i-1}(h_j)\in U_{d_i}$ for $1\le i\le j$, and $G_i=\Psi_{d_i}\circ G_{i-1}$. Choose an odd integer
+\[
+ r=d_{j+1}>\max\{d_j,\,|W_j|,\,(j+1)(1+A(|W_j|))\}.
+\]
+The lemma applied successively makes $G_j$ locally invertible from $h_j+V_r$ to $\id+V_r$ at $h_j$. For $j=0$ this is the identity operator. For sufficiently small nonzero $t$, the germ $P_{r,t}$ belongs to $\id+V_r$ and approaches $\id$ in disk norm. We can therefore arrange
+\[
+ G_j(h_{j+1})=P_{r,t},\qquad h_{j+1}-h_j\in V_r,\qquad
+ \|h_{j+1}-h_j\|<2^{-j-2}.
+\]
+All previous neighborhood conditions persist by continuity, and $P_{r,t}\in U_r$. Form $W_{j+1}$ by (3) with $d=r$. By (4) it evaluates to the identity at $h_{j+1}$.
+
+Each $W_j$ is balanced. By (5) the coefficient $c$ of the perturbation at degree $r+1$ is $t/Q_{W_j}((-2)^r)$. For every nonempty balanced word of length at most $|W_j|$, its new coefficient at this degree is affine in $t$ with nonzero slope. Avoiding only finitely many values of $t$ makes all these coefficients nonzero simultaneously.
+
+\newpage
+\heading{Why the limit has the required properties}{germslimit}
+The perturbation bounds give a limit $h\in\id+V_1$ in the disk algebra. Each later step fixes the coefficients through degree $r+1$ from the current step since the chosen odd integers increase strictly. The same holds for any fixed word in the generators, by composition of Taylor series.
+
+The lengths $|W_j|$ tend to infinity. Thus every nonempty balanced word eventually acquires a permanent nonzero coefficient above degree one. All other words already have derivative different from one. In particular every nonempty word has an isolated fixed point at zero. At the selected lengths,
+\[
+ M(|W_j|)\ \ge\ \mu(G_j(h))=d_{j+1}+1
+      >(j+1)\bigl(1+A(|W_j|)\bigr).
+\]
+This proves Theorem 4. It does not require the intermediate disk neighborhoods to hold at the limit, because every multiplicity just used is determined by finitely many coefficients.\done
+
+\sub{An exact check of the cancellation}
+As an illustration of (3), take $W_0=LB$, $d_1=1$, $d_2=3$. Then $W_1=LBBLBL$ has length six and $W_2=W_1(\rho W_1)^8$ has length $54$. For the test polynomial
+\[
+ h(z)=z+z^2+z^3+2z^4+\tfrac{10}{3}z^5+\tfrac{76}{15}z^6
+              +\tfrac{139}{15}z^7+\tfrac{5557}{315}z^8 ,
+\]
+composition modulo $z^9$ gives the leading terms
+\[
+ G_0-z=z^2+O(z^3),\quad
+ G_1-z=\tfrac34z^4+O(z^5),\quad
+ G_2-z=\tfrac{945}{1024}z^8+O(z^9).
+\]
+This finite calculation checks the word order and scaling. The proof of unbounded growth uses the convergent construction above.
+
+\sub{Higher dimensions and the bracket question}
+In $\C^N$ extend both generators by multiplication by $2$ on the other coordinates. A word of length $n$ has transverse fixed-point equations $(2^n-1)w=0$, so the local quotient algebra has exactly the same dimension as in one variable.
+
+There is also a direct construction for the infinitesimal variant if one counts only nonzero bracket words and measures length by the number of input fields. Put $E_s=z^{s+1}\partial_z$ and choose the three analytic germs
+\[
+ E_1,\qquad E_2,\qquad X_0=\sum_{i\ge0} E_{m_i},
+\]
+with strictly increasing integers $m_i\ge3$. The series converges for $|z|<1$. Since $[E_a,E_b]=(b-a)E_{a+b}$, a nonzero multiple of any $E_s$ with $s\ge2$ is a word of length $s-1$ in the first two fields.
+
+With $S_0=0$ and length $n_0=1$, suppose $X_j$ has nonzero terms exactly at indices $m_i+S_j$ for $i\ge j$. Define $X_{j+1}$ by bracketing $X_j$ with the word for $E_s$, $s=m_j+S_j$. This removes exactly its first term and shifts all others by $s$. Thus $S_{j+1}=S_j+s$, and the new length $n_{j+1}=n_j+s-1$ is known before choosing $m_{j+1}$. Taking $m_{j+1}>(j+1)(1+A(n_{j+1}))$ gives order $1+m_{j+1}+S_{j+1}$ and proves arbitrary growth.\done
+
+\source{\book, p.~82. A.\,L. Seigal and S. Yakovenko ask a related group question in \href{https://arxiv.org/pdf/1303.0472}{\S4.4 of their preprint}, published in \emph{Israel J. Math.} 201 (2014), 813--833. W. Gignac, \emph{Math. Res. Lett.} 21 (2014), 713--731, addresses intersections of curves under iterates, Problems 1994-49 and 1994-50.}
+\end{document}
